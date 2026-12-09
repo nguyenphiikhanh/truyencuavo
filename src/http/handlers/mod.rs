@@ -1,5 +1,10 @@
 pub mod account;
 pub mod admin;
+pub mod authors;
+pub mod chapters;
+pub mod editorial;
+pub mod genres;
 pub mod registrations;
 pub mod sessions;
+pub mod stories;
 pub mod welcome;

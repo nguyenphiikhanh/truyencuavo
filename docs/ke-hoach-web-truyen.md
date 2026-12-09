@@ -121,23 +121,27 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 
 - [ ] Đồng bộ tính năng driver và cấu hình kết nối của Laravel for Rust với MySQL, rồi kiểm tra kết nối ở môi trường phát triển và kiểm thử.
 - [ ] Tạo migration cho toàn bộ thay đổi DDL. Tạo quan hệ, factory và dữ liệu mẫu cho truyện nhiều chương, chương nháp và truyện đã gỡ. Kiểm tra migration trên cả database mới và database đã chạy phiên bản trước.
-- [ ] Hoàn thiện đăng ký với hai trường username và password, đăng nhập bằng username và phân quyền Admin. Kiểm thử chấp nhận username dài 6 và 20 ký tự, password dài 8 và 16 ký tự. Từ chối username dài 5 hoặc 21 ký tự, password dài 7 hoặc 17 ký tự và username đã tồn tại. Kiểm tra tài khoản bị khóa mất quyền truy cập cả khi còn phiên cũ.
+- [x] Đăng ký bằng username và password, đăng nhập bằng username và kiểm tra quyền Admin trên MySQL. Kiểm thử mốc username 6/20 ký tự, password 8/16 ký tự, giá trị ngoài giới hạn và username trùng.
+- [ ] Kiểm tra tài khoản bị khóa mất quyền truy cập cả khi còn phiên cũ.
 - [ ] Xây layout công khai và quản trị, màn lỗi, trạng thái tải/rỗng và phản hồi lỗi form. Tích hợp shadcn/ui, Lucide và token Tailwind cho giao diện công khai, màn đọc và Admin.
 
 ### 3. Quản trị và xuất bản
 
-- [ ] Làm dashboard, quản lý tác giả/thể loại, biên tập truyện/chương, upload ảnh và quản lý thứ tự chương.
+- [x] Tạo tác giả/thể loại, tạo và sửa truyện/chương chữ, quản lý thứ tự chương và kiểm tra quyền truy cập trực tiếp.
+- [ ] Hoàn thiện dashboard, sửa và tìm tác giả/thể loại, cùng luồng upload ảnh.
 - [ ] Tích hợp Tiptap, hộp thoại tải/chọn ảnh và MinIO Docker. Kiểm tra chèn lại ảnh có sẵn trong thư viện. Kiểm thử upload S3, xem ảnh trong bản nháp, đọc ảnh sau xuất bản, kiểm tra quyền ảnh sau khi gỡ và xác nhận ảnh vẫn đọc được sau khi tạo lại container với cùng volume.
 - [ ] Nghiệm thu gộp danh mục trùng, chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng. Kiểm tra lịch xuất bản truyện/chương và lịch hiển thị danh sách nổi bật.
 - [ ] Nghiệm thu quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. Kiểm tra báo cáo xu hướng đọc, phân công báo lỗi, thống kê thời gian xử lý và xuất nhật ký.
-- [ ] Kiểm tra luồng Admin tạo truyện → thêm chương nháp → xem trước → xuất bản → gỡ xuất bản. Kiểm tra nội dung nháp hoặc đã gỡ qua URL trực tiếp, danh sách và kết quả tìm kiếm.
+- [x] Kiểm thử HTTP luồng Admin tạo truyện → thêm chương nháp → xem trước nội dung đã lưu → xuất bản → gỡ xuất bản. Kiểm tra nội dung chưa công khai qua URL trực tiếp và danh mục công khai.
 - [ ] Hoàn thành quản lý truyện nổi bật, tài khoản, báo lỗi và nhật ký. Kiểm tra thành viên thường bị từ chối khi gửi yêu cầu trực tiếp đến route Admin.
 
 ### 4. Danh mục và trải nghiệm đọc
 
-- [ ] Làm trang chủ, danh sách truyện, tìm kiếm/lọc/phân trang, chi tiết truyện và danh sách chương.
+- [x] Làm trang chủ với truyện mới cập nhật, danh sách truyện, tìm theo tên hoặc tác giả, lọc theo thể loại và trạng thái, phân trang giữ bộ lọc, chi tiết truyện và danh sách chương.
+- [ ] Hoàn thiện ảnh bìa và truyện nổi bật trên các màn hình công khai.
 - [ ] Làm bảng xếp hạng ngày/tuần và gợi ý truyện liên quan. Kiểm tra kết quả chỉ chứa truyện công khai.
-- [ ] Làm màn đọc responsive với tùy chỉnh chữ/nền và điều hướng trước/sau. Kiểm tra chương đầu, chương cuối, chương bị gỡ xen giữa và truyện chưa có chương.
+- [x] Làm màn đọc chữ responsive, có cỡ chữ, giãn dòng, nền sáng/tối/sepia lưu trên thiết bị và điều hướng chương. Kiểm thử HTTP chương đầu/cuối, bỏ qua chương nháp và truyện chưa có chương.
+- [ ] Nghiệm thu trên trình duyệt thao tác tùy chỉnh chữ/nền và chuyển chương khi chương xen giữa bị gỡ.
 - [ ] Kiểm tra tìm tiếng Việt có dấu/không dấu, giữ bộ lọc khi phân trang và đọc chương dài trên màn hình nhỏ.
 
 ### 5. Tính năng thành viên

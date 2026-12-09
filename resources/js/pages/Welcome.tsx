@@ -1,6 +1,11 @@
 import { Head, Link } from '@inertiajs/react';
 
-export default function Welcome({ signedIn }: { signedIn: boolean }) {
+interface Props {
+    signedIn: boolean;
+    latest: { id: number; title: string; slug: string; author: { name: string } }[];
+}
+
+export default function Welcome({ signedIn, latest }: Props) {
     return (
         <div className="min-h-dvh bg-orange-50 text-stone-900">
             <Head title="Vị Cam Quýt" />
@@ -30,6 +35,34 @@ export default function Welcome({ signedIn }: { signedIn: boolean }) {
             </header>
             <main className="mx-auto max-w-5xl px-5 py-12">
                 <h1 className="font-serif text-5xl sm:text-6xl">Vị Cam Quýt</h1>
+                <Link
+                    href="/truyen"
+                    className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-orange-800 px-5 font-medium text-white"
+                >
+                    Khám phá truyện
+                </Link>
+                <section className="mt-10 grid gap-4" aria-labelledby="latest-stories">
+                    <h2 id="latest-stories" className="font-serif text-3xl">
+                        Truyện mới cập nhật
+                    </h2>
+                    {latest.length ? (
+                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            {latest.map((story) => (
+                                <li key={story.id}>
+                                    <Link
+                                        href={`/truyen/${story.slug}`}
+                                        className="block h-full rounded-xl border border-orange-100 bg-white p-4 hover:border-orange-300"
+                                    >
+                                        <h3 className="font-semibold">{story.title}</h3>
+                                        <p className="text-sm text-stone-600">{story.author.name}</p>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="text-stone-600">Chưa có truyện công khai.</p>
+                    )}
+                </section>
             </main>
         </div>
     );
