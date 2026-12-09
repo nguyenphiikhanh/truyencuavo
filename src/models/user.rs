@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticatable, RememberToken};
+use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
@@ -8,7 +8,12 @@ use laravel::time::Timestamp;
 pub struct User {
     pub id: u64,
     pub name: String,
-    pub email: String,
+    #[auth(username)]
+    pub username: Option<String>,
+    #[default]
+    pub email: Option<String>,
+    #[default]
+    pub is_admin: bool,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
     pub password: PasswordHash,
@@ -16,6 +21,15 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+pub struct UserPolicy;
+
+#[policy]
+impl UserPolicy {
+    pub fn access_admin(user: &User, _: &User) -> bool {
+        user.is_admin
+    }
 }
 
 #[factory(User)]

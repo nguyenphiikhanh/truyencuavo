@@ -4,33 +4,36 @@
 
 Độc giả có thể tìm truyện, mở chương và đọc trên điện thoại mà không cần tài khoản. Thành viên có thể theo dõi truyện và tiếp tục đọc trên thiết bị khác. Admin có thể biên tập, xem trước, xuất bản và gỡ nội dung trong khu quản trị.
 
-Giả định cho bản đầu (MVP) là truyện chữ tiếng Việt, đọc miễn phí, nội dung do đội vận hành có quyền đăng tải. Chương truyện có thể chứa ảnh minh họa do Admin chèn trong trình soạn thảo. Giao diện dùng nhận diện riêng. Bố cục, điều hướng và trải nghiệm đọc sẽ được đối chiếu với trang tham chiếu khi truy cập được. Tại thời điểm lập kế hoạch, trang chưa truy cập được nên danh sách dưới đây là đề xuất sản phẩm. [Trang tham chiếu Ngự Đùng Đùng](https://ngudungdung.men/)
+Vị Cam Quýt phục vụ truyện chữ tiếng Việt miễn phí, với nội dung do đội vận hành có quyền đăng tải. Chương truyện có thể chứa ảnh minh họa do Admin chèn trong trình soạn thảo. Giao diện dùng nhận diện riêng. Bố cục, điều hướng và trải nghiệm đọc sẽ được đối chiếu với trang tham chiếu khi truy cập được. Tại thời điểm lập kế hoạch, trang chưa truy cập được nên danh sách dưới đây là đề xuất sản phẩm. [Trang tham chiếu Ngự Đùng Đùng](https://ngudungdung.men/)
+
+**Điều kiện phát hành.** Hoàn thành và nghiệm thu toàn bộ chức năng User, Admin và các yêu cầu kỹ thuật trong tài liệu trước khi triển khai production. Các giai đoạn trong checklist là thứ tự thực hiện. Dùng staging để tích hợp và nghiệm thu trước khi phát hành.
 
 ## Chức năng User
 
-| Nhóm | MVP | Sau MVP |
-| --- | --- | --- |
-| Khám phá | Trang chủ có truyện nổi bật do Admin chọn và truyện mới cập nhật. Tìm theo tên truyện hoặc tác giả, hỗ trợ tiếng Việt có dấu và không dấu. Lọc theo thể loại, trạng thái và phân trang. | Bảng xếp hạng ngày/tuần, gợi ý truyện liên quan. |
-| Chi tiết truyện | Xem ảnh bìa, tên, tác giả, giới thiệu, thể loại, trạng thái đang ra/hoàn thành, danh sách chương và nút đọc từ đầu hoặc đọc tiếp. | Chia sẻ danh sách truyện yêu thích. |
-| Đọc chương | Đọc không cần đăng nhập, chuyển chương trước/sau, chọn chương, đổi cỡ chữ, giãn dòng và nền sáng/tối. Lưu tùy chỉnh trên thiết bị. | Thông báo có chương mới cho truyện đang theo dõi. |
-| Tài khoản | Đăng ký bằng hai trường: username (6–20 ký tự) và password (8–16 ký tự). Đăng nhập bằng username và password, đăng xuất, đổi tên hiển thị và đổi mật khẩu khi đã đăng nhập. | Khôi phục tài khoản hoặc đăng nhập bằng nhà cung cấp bên ngoài nếu cần. |
-| Tủ truyện | Theo dõi hoặc bỏ theo dõi, xem truyện đã lưu, xem lịch sử đọc, tiếp tục từ chương đã đọc gần nhất. Đồng bộ theo tài khoản. | Đồng bộ vị trí trong chương, sắp xếp tủ bằng bộ sưu tập cá nhân. |
-| Phản hồi | Thành viên gửi báo lỗi nội dung ở trang truyện hoặc trang chương, kèm mô tả. | Bình luận chương, có thể bôi đen đoạn văn để trích dẫn. Thêm đánh giá và báo cáo bình luận sau khi có quy trình kiểm duyệt. |
+| Nhóm | Chức năng |
+| --- | --- |
+| Khám phá | Trang chủ có truyện nổi bật do Admin chọn và truyện mới cập nhật. Tìm theo tên truyện hoặc tác giả, hỗ trợ tiếng Việt có dấu và không dấu. Lọc theo thể loại, trạng thái và phân trang. Bảng xếp hạng ngày/tuần, gợi ý truyện liên quan. |
+| Chi tiết truyện | Xem ảnh bìa, tên, tác giả, giới thiệu, thể loại, trạng thái đang ra/hoàn thành, danh sách chương và nút đọc từ đầu hoặc đọc tiếp. Chia sẻ danh sách truyện yêu thích. |
+| Đọc chương | Đọc không cần đăng nhập, chuyển chương trước/sau, chọn chương, đổi cỡ chữ, giãn dòng và nền sáng/tối. Lưu tùy chỉnh trên thiết bị. Thông báo có chương mới cho truyện đang theo dõi. |
+| Tài khoản | Đăng ký bằng hai trường: username (6–20 ký tự) và password (8–16 ký tự). Đăng nhập bằng username và password, đăng xuất, đổi tên hiển thị và đổi mật khẩu khi đã đăng nhập. Khôi phục tài khoản. |
+| Tủ truyện | Theo dõi hoặc bỏ theo dõi, xem truyện đã lưu, xem lịch sử đọc, tiếp tục từ chương đã đọc gần nhất. Đồng bộ theo tài khoản. Đồng bộ vị trí trong chương, sắp xếp tủ bằng bộ sưu tập cá nhân. |
+| Phản hồi | Thành viên gửi báo lỗi nội dung ở trang truyện hoặc trang chương, kèm mô tả. Bình luận chương, có thể bôi đen đoạn văn để trích dẫn. Đánh giá truyện và báo cáo bình luận. |
 
 ## Chức năng Admin
 
-| Nhóm | MVP | Sau MVP |
-| --- | --- | --- |
-| Tổng quan | Xem số truyện/chương theo trạng thái, nội dung mới cập nhật và báo lỗi đang chờ xử lý. | Báo cáo xu hướng đọc theo thời gian. |
-| Danh mục | Tạo, sửa và tìm tác giả, thể loại. Cảnh báo khi xóa mục đang được truyện sử dụng. | Gộp tác giả hoặc thể loại trùng. |
-| Truyện | Tạo, sửa, xem trước, xuất bản, gỡ xuất bản. Quản lý ảnh bìa, mô tả, slug, tác giả, thể loại và trạng thái đang ra/hoàn thành. | Chỉnh sửa hàng loạt và lập lịch xuất bản truyện. |
-| Chương | Tạo, sửa và chèn ảnh trực tiếp trong trình soạn thảo Tiptap. Xem trước, sắp thứ tự, xuất bản và gỡ xuất bản từng chương. Tìm chương theo tên hoặc số trong một truyện. | Nhập nhiều chương từ tệp được cấp quyền, kiểm tra lỗi trước khi nhập, lập lịch xuất bản. |
-| Trang chủ | Chọn, bỏ chọn và đổi thứ tự truyện nổi bật. | Lên lịch các danh sách nổi bật. |
-| Người dùng và quyền | Tìm tài khoản, khóa/mở khóa, quản lý vai trò Admin. Kiểm soát truy cập khu quản trị ở máy chủ và bảo vệ tài khoản Admin cuối cùng. | Tách quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. |
-| Báo lỗi | Lọc báo lỗi, mở đúng truyện/chương, cập nhật trạng thái mới/đang xử lý/đã xử lý và ghi chú nội bộ. | Phân công và thống kê thời gian xử lý. |
-| Nhật ký | Tra cứu người thực hiện, thời điểm và đối tượng của thao tác xuất bản, gỡ xuất bản, khóa tài khoản và thay đổi vai trò. | Xuất báo cáo nhật ký. |
+| Nhóm | Chức năng |
+| --- | --- |
+| Tổng quan | Xem số truyện/chương theo trạng thái, nội dung mới cập nhật và báo lỗi đang chờ xử lý. Báo cáo xu hướng đọc theo thời gian. |
+| Danh mục | Tạo, sửa và tìm tác giả, thể loại. Cảnh báo khi xóa mục đang được truyện sử dụng. Gộp tác giả hoặc thể loại trùng. |
+| Truyện | Tạo, sửa, xem trước, xuất bản, gỡ xuất bản. Quản lý ảnh bìa, mô tả, slug, tác giả, thể loại và trạng thái đang ra/hoàn thành. Chỉnh sửa hàng loạt và lập lịch xuất bản truyện. |
+| Chương | Tạo, sửa và chèn ảnh trực tiếp trong trình soạn thảo Tiptap. Xem trước, sắp thứ tự, xuất bản và gỡ xuất bản từng chương. Tìm chương theo tên hoặc số trong một truyện. Nhập nhiều chương từ tệp được cấp quyền, kiểm tra lỗi trước khi nhập, lập lịch xuất bản. |
+| Trang chủ | Chọn, bỏ chọn và đổi thứ tự truyện nổi bật. Lên lịch các danh sách nổi bật. |
+| Người dùng và quyền | Tìm tài khoản, khóa/mở khóa, quản lý vai trò Admin. Kiểm soát truy cập khu quản trị ở máy chủ và bảo vệ tài khoản Admin cuối cùng. Tách quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. |
+| Báo lỗi | Lọc báo lỗi, mở đúng truyện/chương, cập nhật trạng thái mới/đang xử lý/đã xử lý và ghi chú nội bộ. Phân công và thống kê thời gian xử lý. |
+| Kiểm duyệt | Xem bình luận bị báo cáo, ẩn hoặc khôi phục bình luận, ghi nhận kết quả xử lý. |
+| Nhật ký | Tra cứu người thực hiện, thời điểm và đối tượng của thao tác xuất bản, gỡ xuất bản, khóa tài khoản và thay đổi vai trò. Xuất báo cáo nhật ký. |
 
-## Bình luận kèm trích dẫn (sau MVP)
+## Bình luận kèm trích dẫn
 
 - Khi độc giả bôi đen văn bản trong nội dung chương, hiển thị nút **Bình luận đoạn này** gần vùng chọn trên desktop hoặc dưới dạng nút dễ chạm trên mobile. Giữ đoạn đã chọn khi người dùng bấm nút để mở ô soạn bình luận.
 - Hiển thị bản xem trước trích dẫn trong ô soạn và cho phép bỏ trích dẫn trước khi gửi. Thành viên vẫn có thể bình luận trực tiếp ở cuối chương. Nếu khách chọn bình luận, yêu cầu đăng nhập và khôi phục đoạn đã chọn khi quay lại.
@@ -111,6 +114,7 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 
 - [ ] Đối chiếu trang tham chiếu khi truy cập được hoặc khi có ảnh chụp. Ghi lại các luồng và thành phần cần giữ trên desktop/mobile.
 - [ ] Duyệt sitemap và wireframe cho trang chủ, danh sách, chi tiết truyện, màn đọc, tủ truyện và khu biên tập.
+- [ ] Chốt cách xác minh chủ tài khoản khi khôi phục mật khẩu, với đăng ký chỉ gồm username và password.
 - [ ] Chốt nguồn nội dung được phép đăng, quy tắc đặt số chương, xử lý chương ngoại truyện và chính sách đổi slug sau khi xuất bản.
 
 ### 2. Xây nền tảng
@@ -124,34 +128,45 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 
 - [ ] Làm dashboard, quản lý tác giả/thể loại, biên tập truyện/chương, upload ảnh và quản lý thứ tự chương.
 - [ ] Tích hợp Tiptap, hộp thoại tải/chọn ảnh và MinIO Docker. Kiểm tra chèn lại ảnh có sẵn trong thư viện. Kiểm thử upload S3, xem ảnh trong bản nháp, đọc ảnh sau xuất bản, kiểm tra quyền ảnh sau khi gỡ và xác nhận ảnh vẫn đọc được sau khi tạo lại container với cùng volume.
+- [ ] Nghiệm thu gộp danh mục trùng, chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng. Kiểm tra lịch xuất bản truyện/chương và lịch hiển thị danh sách nổi bật.
+- [ ] Nghiệm thu quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. Kiểm tra báo cáo xu hướng đọc, phân công báo lỗi, thống kê thời gian xử lý và xuất nhật ký.
 - [ ] Kiểm tra luồng Admin tạo truyện → thêm chương nháp → xem trước → xuất bản → gỡ xuất bản. Kiểm tra nội dung nháp hoặc đã gỡ qua URL trực tiếp, danh sách và kết quả tìm kiếm.
 - [ ] Hoàn thành quản lý truyện nổi bật, tài khoản, báo lỗi và nhật ký. Kiểm tra thành viên thường bị từ chối khi gửi yêu cầu trực tiếp đến route Admin.
 
 ### 4. Danh mục và trải nghiệm đọc
 
 - [ ] Làm trang chủ, danh sách truyện, tìm kiếm/lọc/phân trang, chi tiết truyện và danh sách chương.
+- [ ] Làm bảng xếp hạng ngày/tuần và gợi ý truyện liên quan. Kiểm tra kết quả chỉ chứa truyện công khai.
 - [ ] Làm màn đọc responsive với tùy chỉnh chữ/nền và điều hướng trước/sau. Kiểm tra chương đầu, chương cuối, chương bị gỡ xen giữa và truyện chưa có chương.
 - [ ] Kiểm tra tìm tiếng Việt có dấu/không dấu, giữ bộ lọc khi phân trang và đọc chương dài trên màn hình nhỏ.
 
 ### 5. Tính năng thành viên
 
 - [ ] Xây tủ truyện, lịch sử, nút đọc tiếp và form báo lỗi. Khi chương trong lịch sử bị gỡ, dẫn người dùng về trang truyện để chọn chương còn công khai.
+- [ ] Hoàn thiện khôi phục tài khoản, bộ sưu tập cá nhân, chia sẻ danh sách yêu thích, đồng bộ vị trí trong chương và thông báo chương mới cho truyện đang theo dõi. Kiểm tra quyền truy cập danh sách chia sẻ và xử lý thông báo trùng.
 - [ ] Kiểm tra yêu cầu theo dõi hoặc cập nhật tiến độ lặp lại, dữ liệu giữa hai tài khoản và luồng đọc tiếp trên thiết bị khác.
 - [ ] Kiểm tra một báo lỗi được gửi từ chương, xuất hiện trong Admin và cập nhật được trạng thái xử lý.
 
-### 6. Kiểm thử và phát hành
+### 6. Bình luận, trích dẫn và kiểm duyệt
+
+- [ ] Hoàn thiện bình luận chương, đánh giá truyện, báo cáo bình luận và luồng Admin kiểm duyệt, ẩn hoặc khôi phục bình luận.
+- [ ] Thử bôi đen trên desktop và mobile, chọn qua nhiều đoạn, bỏ vùng chọn, mở ô bình luận, bỏ trích dẫn và gửi bình luận thường.
+- [ ] Kiểm tra trích dẫn 199, 200 và 201 ký tự, đoạn rất dài và tiếng Việt có dấu. Xác nhận phần hiển thị giữ cả đầu và cuối với tổng độ dài tối đa 200 ký tự.
+- [ ] Kiểm tra vùng chọn ngoài nội dung chương, đăng nhập rồi quay lại và xử lý trường hợp chương thay đổi trước khi gửi.
+
+### 7. Nghiệm thu toàn bộ trên staging
 
 - [ ] Bổ sung HTTP feature tests cho xuất bản/gỡ, quyền Admin, tìm kiếm, điều hướng chương và tủ truyện. Chạy `cargo test`, `cargo clippy --all-targets` và `cargo fmt --check`.
 - [ ] Nghiệm thu các trang ở chiều rộng 320, 375 và 430 CSS px, rồi kiểm tra luồng chính trên Safari iOS và Chrome Android. Kiểm tra cuộn ngang ngoài ý muốn, bàn phím ảo, vùng chạm và vùng an toàn. Thử tìm truyện → đọc → chuyển chương, đăng nhập → đọc tiếp và Admin → soạn chương → chọn ảnh → lưu.
 - [ ] Chạy `npm run types:check`, `npm run check` và `npm run build`. Kiểm tra tương phản, bàn phím và màn đọc trên desktop/mobile.
 - [ ] Thử mạng chậm, mất kết nối và phản hồi về sai thứ tự khi tìm kiếm. Kiểm tra chuyển chương, thử lại sau lỗi, bấm gửi nhiều lần, giữ dữ liệu form và chế độ giảm chuyển động.
 - [ ] Kiểm tra HTML SSR có nội dung và metadata theo từng mẫu trang. Kiểm tra breadcrumb bằng Rich Results Test, canonical, phân trang, `noindex`, chuyển hướng slug và mã HTTP của chương đã gỡ.
-- [ ] Kiểm thử xuất bản, gỡ và đổi slug trên staging để xác nhận sitemap cập nhật đúng. Khi lên production, xác minh Search Console, gửi sitemap và kiểm tra mẫu URL công khai.
-- [ ] Lên staging, kiểm tra migrate, khôi phục bản sao lưu MySQL và health check `/up`.
-- [ ] Duyệt luồng phát hành từ Admin đăng truyện đến khách đọc và thành viên đọc tiếp. Sau triển khai production, chạy lại các luồng chính trên dữ liệu kiểm tra.
+- [ ] Kiểm thử xuất bản, gỡ và đổi slug trên staging để xác nhận sitemap cập nhật đúng.
+- [ ] Trên staging, kiểm tra migration, khôi phục bản sao lưu MySQL và dữ liệu MinIO, cùng health check `/up`.
+- [ ] Đối chiếu từng chức năng trong bảng User và Admin với kết quả nghiệm thu. Xử lý các mục chưa đạt rồi kiểm tra lại trước khi chốt bản phát hành.
 
-### Sau MVP. Nghiệm thu bình luận kèm trích dẫn
+### 8. Triển khai production
 
-- [ ] Thử bôi đen trên desktop và mobile, chọn qua nhiều đoạn, thu hồi vùng chọn, mở ô bình luận, bỏ trích dẫn và gửi bình luận thường.
-- [ ] Kiểm tra trích dẫn 199, 200 và 201 ký tự, đoạn rất dài và tiếng Việt có dấu. Xác nhận phần hiển thị giữ cả đầu và cuối với tổng độ dài tối đa 200 ký tự.
-- [ ] Kiểm tra vùng chọn ngoài nội dung chương, đăng nhập rồi quay lại và xử lý trường hợp chương thay đổi trước khi gửi.
+- [ ] Triển khai khi tất cả các mục nghiệm thu trước phát hành đã đạt. Kiểm tra cấu hình production, bản sao lưu và chạy migration của bản phát hành.
+- [ ] Chạy lại các luồng chính trên production, gồm Admin đăng truyện có ảnh, khách đọc chương, thành viên đọc tiếp và bình luận kèm trích dẫn.
+- [ ] Xác minh Search Console, gửi sitemap, kiểm tra mẫu URL công khai và bắt đầu theo dõi SEO.
