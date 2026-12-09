@@ -1,21 +1,16 @@
 interface Props {
-    error: {
-        status: number;
-        message: string;
-    };
+    error: { status: number; message: string };
 }
 
 export default function Error({ error }: Props) {
     return (
-        <>
-            <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-                <main className="flex items-center gap-4 text-[#706f6c]">
-                    <span className="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">
-                        {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
+        <main id="noi-dung" className="grid flex-1 place-items-center px-6 py-10">
+            <div className="flex items-center gap-4 text-site-muted">
+                <span className="border-r border-site-line pr-4 text-lg font-semibold text-site-text">
+                    {error.status}
+                </span>
+                <p className="text-sm">{error.message}</p>
             </div>
-        </>
+        </main>
     );
 }

@@ -1,17 +1,15 @@
+mod accounts;
+mod catalog;
+
 use laravel::db::seeder;
-use laravel::model::create;
 
-use crate::models::User;
+pub use accounts::demo_accounts;
+pub use catalog::story_catalog;
 
+/// Seed the Vietnamese story catalog and local demo reader.
 #[seeder(default, without_events)]
 pub async fn database() -> laravel::Result<()> {
-    // User::factory().count(10).create().await?;
-
-    create!(User::factory() {
-        name: "Test User",
-        email: "test@example.com",
-    })
-    .await?;
-
+    story_catalog().await?;
+    demo_accounts().await?;
     Ok(())
 }

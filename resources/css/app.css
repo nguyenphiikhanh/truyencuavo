@@ -8,7 +8,103 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-serif: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+    --color-site-bg: var(--site-bg);
+    --color-site-surface: var(--site-surface);
+    --color-site-soft: var(--site-soft);
+    --color-site-line: var(--site-line);
+    --color-site-text: var(--site-text);
+    --color-site-muted: var(--site-muted);
+    --color-site-link: var(--site-link);
+    --color-site-action: var(--site-action);
+    --color-site-action-hover: var(--site-action-hover);
+    --color-site-on-action: var(--site-on-action);
+    --color-site-danger: var(--site-danger);
+    --shadow-site-card: 0 3px 0 var(--site-shadow);
+}
+
+:root {
+    --site-bg: #fff3e5;
+    --site-surface: #fffaf3;
+    --site-soft: #fbe6d5;
+    --site-line: #e3c9bb;
+    --site-text: #382541;
+    --site-muted: #695466;
+    --site-link: #963c24;
+    --site-action: #a34428;
+    --site-action-hover: #88351e;
+    --site-on-action: #fff9ef;
+    --site-danger: #a32843;
+    --site-shadow: #8d576036;
+    --site-glow: #f8d6c6;
+    --site-dot: #7e49591b;
+    background-color: var(--site-bg);
+}
+
+:root[data-theme='dark'] {
+    --site-bg: #261c29;
+    --site-surface: #342437;
+    --site-soft: #402b42;
+    --site-line: #63475e;
+    --site-text: #fff0e1;
+    --site-muted: #d4bdcb;
+    --site-link: #ffbb8b;
+    --site-action: #f5a956;
+    --site-action-hover: #ffc582;
+    --site-on-action: #351e30;
+    --site-danger: #ff9db0;
+    --site-shadow: #130e17;
+    --site-glow: #432a40;
+    --site-dot: #f3bdc421;
+}
+
+.site-shell {
+    color-scheme: light;
+    background-color: var(--site-bg);
+    background-image:
+        radial-gradient(var(--site-dot) 1px, transparent 1px),
+        radial-gradient(ellipse 48rem 28rem at 15% 0%, var(--site-glow), transparent 75%);
+    background-size:
+        22px 22px,
+        100% 100%;
+}
+
+[data-theme='dark'] .site-shell {
+    color-scheme: dark;
+}
+
+.site-theme-dark,
+[data-theme='dark'] .site-theme-light {
+    display: none;
+}
+
+[data-theme='dark'] .site-theme-dark {
+    display: inline;
+}
+
+@keyframes site-scroll-enter {
+    from {
+        opacity: 0.84;
+        translate: 0 8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
+    @media (prefers-reduced-motion: no-preference) {
+        .site-scroll-enter:not(:focus-within) {
+            animation: site-scroll-enter 1ms ease-out both;
+            animation-timeline: view(block);
+            animation-range: entry 0% entry 65%;
+        }
+    }
 }

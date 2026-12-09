@@ -1,8 +1,8 @@
 use laravel::db::Builder;
-use laravel::model::{BelongsTo, BelongsToMany, model};
+use laravel::model::{BelongsTo, BelongsToMany, HasMany, model};
 use laravel::time::Timestamp;
 
-use super::{Author, Genre};
+use super::{Author, Chapter, Genre};
 
 #[model]
 pub struct Story {
@@ -20,6 +20,8 @@ pub struct Story {
     pub author: BelongsTo<Author>,
     #[belongs_to_many]
     pub genres: BelongsToMany<Genre>,
+    #[has_many]
+    pub chapters: HasMany<Chapter>,
 }
 
 impl Story {

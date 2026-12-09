@@ -4,7 +4,7 @@
 
 Độc giả có thể tìm truyện, mở chương và đọc trên điện thoại mà không cần tài khoản. Thành viên có thể theo dõi truyện và tiếp tục đọc trên thiết bị khác. Admin có thể biên tập, xem trước, xuất bản và gỡ nội dung trong khu quản trị.
 
-Vị Cam Quýt phục vụ truyện chữ tiếng Việt miễn phí, với nội dung do đội vận hành có quyền đăng tải. Chương truyện có thể chứa ảnh minh họa do Admin chèn trong trình soạn thảo. Giao diện dùng nhận diện riêng. Bố cục, điều hướng và trải nghiệm đọc sẽ được đối chiếu với trang tham chiếu khi truy cập được. Tại thời điểm lập kế hoạch, trang chưa truy cập được nên danh sách dưới đây là đề xuất sản phẩm. [Trang tham chiếu Ngự Đùng Đùng](https://ngudungdung.men/)
+Vị Cam Quýt phục vụ truyện chữ tiếng Việt miễn phí, với nội dung do đội vận hành có quyền đăng tải. Chương truyện có thể chứa ảnh minh họa do Admin chèn trong trình soạn thảo. Giao diện dùng nhận diện riêng. Trang chủ áp dụng các đặc điểm đã đối chiếu gồm điều hướng theo danh mục, tìm kiếm ngay phía trên nội dung và các kệ truyện có bìa. Tiếp tục đối chiếu luồng chi tiết truyện và màn đọc khi nghiệm thu. [Trang tham chiếu Ngủ Đùng Đùng](https://ngudungdung.men/)
 
 **Điều kiện phát hành.** Hoàn thành và nghiệm thu toàn bộ chức năng User, Admin và các yêu cầu kỹ thuật trong tài liệu trước khi triển khai production. Các giai đoạn trong checklist là thứ tự thực hiện. Dùng staging để tích hợp và nghiệm thu trước khi phát hành.
 
@@ -120,9 +120,11 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 ### 2. Xây nền tảng
 
 - [ ] Đồng bộ tính năng driver và cấu hình kết nối của Laravel for Rust với MySQL, rồi kiểm tra kết nối ở môi trường phát triển và kiểm thử.
-- [ ] Tạo migration cho toàn bộ thay đổi DDL. Tạo quan hệ, factory và dữ liệu mẫu cho truyện nhiều chương, chương nháp và truyện đã gỡ. Kiểm tra migration trên cả database mới và database đã chạy phiên bản trước.
+- [ ] Tạo migration cho toàn bộ thay đổi DDL. Tạo quan hệ và factory cho các model cần dùng trong kiểm thử. Kiểm tra migration trên cả database mới và database đã chạy phiên bản trước.
+- [x] Tạo seeder tiếng Việt cho tác giả, thể loại, truyện nhiều chương, chương nháp, truyện chưa công khai và truyện chưa có chương. Kiểm thử nạp hai lần và giữ lại chỉnh sửa đã lưu.
 - [x] Đăng ký bằng username và password, đăng nhập bằng username và kiểm tra quyền Admin trên MySQL. Kiểm thử mốc username 6/20 ký tự, password 8/16 ký tự, giá trị ngoài giới hạn và username trùng.
 - [ ] Kiểm tra tài khoản bị khóa mất quyền truy cập cả khi còn phiên cũ.
+- [x] Dùng layout độc giả xuyên suốt khi chuyển menu. Hỗ trợ chế độ sáng/tối theo hệ điều hành hoặc lựa chọn đã lưu, với nền sepia riêng cho nội dung chương.
 - [ ] Xây layout công khai và quản trị, màn lỗi, trạng thái tải/rỗng và phản hồi lỗi form. Tích hợp shadcn/ui, Lucide và token Tailwind cho giao diện công khai, màn đọc và Admin.
 
 ### 3. Quản trị và xuất bản
