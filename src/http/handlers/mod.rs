@@ -10,6 +10,7 @@ pub mod genres;
 pub mod reading_progress;
 pub mod registrations;
 pub mod sessions;
+pub mod sitemaps;
 pub mod stories;
 pub mod story_follows;
 pub mod story_rankings;

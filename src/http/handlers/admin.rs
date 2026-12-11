@@ -18,6 +18,6 @@ pub async fn show() -> laravel::Result<Page> {
 
     Ok(inertia::render(
         "Admin",
-        props! { stories, authors, genres, openReports => open_reports },
+        props! { publicationNow => laravel::now().timestamp(), stories, authors, genres, openReports => open_reports },
     ))
 }

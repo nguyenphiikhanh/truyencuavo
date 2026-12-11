@@ -41,6 +41,7 @@ pub async fn show() -> laravel::Result<Page> {
             completed: story.completed,
             chapter_count: story.chapters.count(),
         });
+    crate::seo::listing("/", "Truyện chữ tiếng Việt", latest.current_page());
     let serials = recent
         .clone()
         .filter(Story::completed.eq(false))

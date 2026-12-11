@@ -1,13 +1,14 @@
 import { Head, Link } from '@inertiajs/react';
-import { ChapterForm } from '../../components/editorial/forms';
+import { ChapterForm, scheduledDate } from '../../components/editorial/forms';
 
 interface Props {
+    publicationNow: string;
     story: { id: number; title: string };
     chapter: { id: number; title: string; position: number; slug: string; published_at: string | null };
     body: string;
 }
 
-export default function Chapter({ story, chapter, body }: Props) {
+export default function Chapter({ story, chapter, body, publicationNow }: Props) {
     return (
         <main className="mx-auto grid max-w-3xl gap-6 px-5 py-8 text-stone-900">
             <Head title={`Biên tập ${chapter.title} · Vị Cam Quýt`} />
@@ -22,7 +23,12 @@ export default function Chapter({ story, chapter, body }: Props) {
                 storyId={story.id}
                 chapterId={chapter.id}
                 position={chapter.position}
-                initial={{ ...chapter, body, published: chapter.published_at !== null }}
+                initial={{
+                    ...chapter,
+                    body,
+                    published: chapter.published_at !== null,
+                    publish_at: scheduledDate(chapter.published_at, publicationNow),
+                }}
             />
             <details className="rounded-xl border border-stone-200 px-4">
                 <summary className="cursor-pointer py-3">Xem trước nội dung đã lưu</summary>

@@ -5,7 +5,9 @@ const actions: Record<string, string> = {
     user_unlocked: 'Mở khóa tài khoản',
     admin_granted: 'Cấp quyền Admin',
     admin_revoked: 'Thu hồi quyền Admin',
+    merged: 'Gộp danh mục',
     published: 'Xuất bản',
+    scheduled: 'Đặt lịch xuất bản',
     comment_hidden: 'Ẩn bình luận',
     comment_restored: 'Khôi phục bình luận',
     comment_reports_dismissed: 'Bỏ qua báo cáo bình luận',
@@ -13,6 +15,8 @@ const actions: Record<string, string> = {
 };
 const resources: Record<string, string> = {
     user: 'Tài khoản',
+    author: 'Tác giả',
+    genre: 'Thể loại',
     story: 'Truyện',
     chapter: 'Chương',
     comment: 'Bình luận',

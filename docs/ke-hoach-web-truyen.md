@@ -97,7 +97,7 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 | HTML cho trang công khai | Dùng Inertia SSR để HTML ban đầu có tiêu đề, mô tả truyện, nội dung chương và liên kết điều hướng. Kiểm tra bằng cách mở URL trực tiếp và đọc HTML trả về. Đặt `lang="vi"` và dùng heading theo cấu trúc nội dung. [Google về JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) |
 | Metadata | Tạo title riêng cho trang truyện và chương, ví dụ `Chương 12 – Tên truyện \| Vị Cam Quýt`. Viết mô tả truyện riêng và dùng tên chương cùng tóm tắt ngắn nếu có. Thêm Open Graph cho chia sẻ với URL và ảnh bìa phù hợp. |
 | URL chuẩn | Mỗi truyện, chương và trang phân trang đủ điều kiện index có canonical tuyệt đối trỏ về chính URL chuẩn của nó. Dùng 301 khi đổi slug hoặc chuẩn hóa host. Trả 404 cho URL không tồn tại và 404 hoặc 410 cho nội dung bị gỡ tùy chính sách. [Google về canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) |
-| Chính sách index | Ưu tiên trang chủ, truyện và chương đã xuất bản, cùng trang thể loại có nội dung được biên tập. Đặt `noindex` cho kết quả tìm kiếm nội bộ và các tổ hợp bộ lọc không phục vụ tìm kiếm từ Google. Cho phép Google đọc chỉ thị `noindex` trên các URL này. Bảo vệ trang tài khoản, Admin, xem trước và staging bằng xác thực hoặc giới hạn truy cập. |
+| Chính sách index | Ưu tiên trang chủ, truyện và chương đã xuất bản, cùng trang thể loại có giới thiệu do Admin biên tập và ít nhất một truyện công khai. Đặt `noindex` cho kết quả tìm kiếm nội bộ và các tổ hợp bộ lọc không phục vụ tìm kiếm từ Google. Cho phép Google đọc chỉ thị `noindex` trên các URL này. Bảo vệ trang tài khoản, Admin, xem trước và staging bằng xác thực hoặc giới hạn truy cập. |
 | Sitemap và liên kết | Tạo `/sitemap.xml` từ URL công khai, canonical, trả 200 và đủ điều kiện index. Dùng `lastmod` theo lần sửa nội dung có ý nghĩa. Cập nhật sitemap khi xuất bản, gỡ hoặc đổi slug và khai báo trong `robots.txt`. Mục lục, phân trang, chương trước/sau và breadcrumb dùng liên kết có `href` để trình thu thập có thể theo được. |
 | Nội dung và dữ liệu có cấu trúc | Viết giới thiệu riêng cho từng truyện, chuẩn hóa tên tác giả/thể loại và dẫn tới chương đầu cùng mục lục. Thêm JSON-LD `BreadcrumbList` khớp với đường dẫn hiển thị trên trang truyện và chương. [Google về BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) |
 | Hiệu năng mobile | Định kích thước ảnh bìa, dùng ảnh responsive, tải lười ảnh bên dưới màn hình đầu và ưu tiên ảnh chính nếu đó là phần tử LCP. Tách thư viện quản trị khỏi trang đọc. Mục tiêu ở phân vị 75 là LCP ≤ 2,5 giây, INP ≤ 200 ms và CLS ≤ 0,1. [Google về Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) |
@@ -130,9 +130,12 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 ### 3. Quản trị và xuất bản
 
 - [x] Tạo tác giả/thể loại, tạo và sửa truyện/chương chữ, quản lý thứ tự chương và kiểm tra quyền truy cập trực tiếp.
-- [ ] Hoàn thiện dashboard, sửa và tìm tác giả/thể loại, cùng luồng upload ảnh.
+- [x] Tìm và sửa tác giả, thể loại trong Admin. Kiểm thử quyền sửa dữ liệu và giữ nguyên URL thể loại khi sửa tên hoặc giới thiệu.
+- [ ] Hoàn thiện dashboard và luồng tải ảnh lên.
 - [ ] Tích hợp Tiptap, hộp thoại tải/chọn ảnh và MinIO Docker. Kiểm tra chèn lại ảnh có sẵn trong thư viện. Kiểm thử upload S3, xem ảnh trong bản nháp, đọc ảnh sau xuất bản, kiểm tra quyền ảnh sau khi gỡ và xác nhận ảnh vẫn đọc được sau khi tạo lại container với cùng volume.
-- [ ] Nghiệm thu gộp danh mục trùng, chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng. Kiểm tra lịch xuất bản truyện/chương.
+- [x] Admin đặt hoặc đổi lịch xuất bản truyện và chương theo giờ Việt Nam. Đã kiểm thử URL trực tiếp, danh mục và sitemap trước và đúng giờ hẹn, cùng luồng chuyển từ hẹn giờ sang công khai ngay và gỡ truyện.
+- [x] Admin gộp tác giả và thể loại trùng. Đã kiểm thử phân quyền, chọn nhầm chính mục nguồn, chuyển truyện công khai và truyện nháp, và loại liên kết thể loại trùng. URL thể loại nguồn được gỡ khi gộp.
+- [ ] Nghiệm thu chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng.
 - [ ] Nghiệm thu quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. Kiểm tra báo cáo xu hướng đọc và xuất nhật ký.
 - [x] Quản lý báo lỗi trong Admin, có lọc trạng thái, phân công người xử lý, ghi chú nội bộ, liên kết đến truyện/chương và thống kê thời gian xử lý trung bình.
 - [x] Kiểm thử HTTP luồng Admin tạo truyện → thêm chương nháp → xem trước nội dung đã lưu → xuất bản → gỡ xuất bản. Kiểm tra nội dung chưa công khai qua URL trực tiếp và danh mục công khai.
@@ -170,11 +173,16 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 
 ### 7. Nghiệm thu toàn bộ trên staging
 
-- [ ] Bổ sung HTTP feature tests cho xuất bản/gỡ, quyền Admin, tìm kiếm, điều hướng chương và tủ truyện. Chạy `cargo test`, `cargo clippy --all-targets` và `cargo fmt --check`.
+- [x] Có HTTP feature tests cho xuất bản/gỡ, quyền Admin, tìm kiếm, điều hướng chương và tủ truyện. Đã chạy `cargo test` trên MySQL tạm, `cargo clippy --all-targets` và `cargo fmt --check`.
 - [ ] Nghiệm thu các trang ở chiều rộng 320, 375 và 430 CSS px, rồi kiểm tra luồng chính trên Safari iOS và Chrome Android. Kiểm tra cuộn ngang ngoài ý muốn, bàn phím ảo, vùng chạm và vùng an toàn. Thử tìm truyện → đọc → chuyển chương, đăng nhập → đọc tiếp và Admin → soạn chương → chọn ảnh → lưu.
-- [ ] Chạy `npm run types:check`, `npm run check` và `npm run build`. Kiểm tra tương phản, bàn phím và màn đọc trên desktop/mobile.
+- [x] Chạy kiểm tra TypeScript, định dạng và lint toàn repo. Build tài nguyên trình duyệt và SSR.
+- [ ] Kiểm tra tương phản, bàn phím và màn đọc trên desktop/mobile.
 - [ ] Thử mạng chậm, mất kết nối và phản hồi về sai thứ tự khi tìm kiếm. Kiểm tra chuyển chương, thử lại sau lỗi, bấm gửi nhiều lần, giữ dữ liệu form và chế độ giảm chuyển động.
-- [ ] Kiểm tra HTML SSR có nội dung và metadata theo từng mẫu trang. Kiểm tra breadcrumb bằng Rich Results Test, canonical, phân trang, `noindex`, chuyển hướng slug và mã HTTP của chương đã gỡ.
+- [x] Triển khai và kiểm tra HTML SSR cục bộ cho trang chủ, danh mục, bảng xếp hạng, trang truyện và chương. Đã xác minh tiêu đề, mô tả, canonical, breadcrumb JSON-LD, `noindex` cho đăng nhập và bộ lọc, và HTTP 404 cho chương nháp.
+- [x] Tạo `robots.txt` và sitemap index từ `APP_URL`, chia sitemap theo trang tĩnh, truyện và chương. Đã kiểm tra XML và loại trừ chương nháp hoặc chương thuộc truyện nháp trên MySQL tạm.
+- [x] Triển khai trang đích thể loại `/the-loai/{slug}`, có thể biên tập giới thiệu trong Admin. Đã kiểm thử lọc truyện công khai, metadata và sitemap chỉ nhận thể loại có giới thiệu và truyện công khai.
+- [ ] Bổ sung ảnh Open Graph cho truyện và chuyển hướng 301 cho slug cũ.
+- [ ] Nghiệm thu SSR, phân trang, canonical, `noindex` và mã HTTP của chương đã gỡ trên staging. Kiểm tra breadcrumb bằng Rich Results Test.
 - [ ] Kiểm thử xuất bản, gỡ và đổi slug trên staging để xác nhận sitemap cập nhật đúng.
 - [ ] Trên staging, kiểm tra migration, khôi phục bản sao lưu MySQL và dữ liệu MinIO, cùng health check `/up`.
 - [ ] Đối chiếu từng chức năng trong bảng User và Admin với kết quả nghiệm thu. Xử lý các mục chưa đạt rồi kiểm tra lại trước khi chốt bản phát hành.

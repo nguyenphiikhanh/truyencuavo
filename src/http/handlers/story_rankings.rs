@@ -48,5 +48,11 @@ pub async fn index(Query(filters): Query<RankingFilters>) -> laravel::Result<Pag
         .get::<RankedStory>()
         .await?;
 
+    let path = if period == "week" {
+        "/xep-hang?period=week"
+    } else {
+        "/xep-hang"
+    };
+    crate::seo::listing(path, "Bảng xếp hạng", 1);
     Ok(inertia::render("Stories/Rankings", props! { ranked, period }))
 }

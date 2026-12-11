@@ -1,5 +1,6 @@
 use laravel::auth::Auth;
 use laravel::db::{self, col};
+use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
@@ -36,9 +37,7 @@ pub async fn index(Query(filters): Query<StoryFilters>) -> laravel::Result<Page>
         query = query.filter(Story::title.contains(&search) | Story::author_id.is_in(authors));
     }
     if let Some(genre) = filters.genre {
-        let stories = db::table("genre_story")
-            .filter(db::col("genre_id").eq(genre))
-            .select(["story_id"]);
+        let stories = genre_stories(genre);
         query = query.filter(Story::id.is_in(stories));
     }
     if let Some(completed) = filters.completed {
@@ -51,13 +50,51 @@ pub async fn index(Query(filters): Query<StoryFilters>) -> laravel::Result<Page>
         .paginate(24)
         .await?
         .with_query_string();
+    if !search.is_empty() || filters.genre.is_some() || filters.completed.is_some() {
+        head::merge(Head::new().title("Kết quả tìm truyện").hidden_from_robots());
+    } else {
+        crate::seo::listing("/truyen", "Danh mục truyện", stories.current_page());
+    }
     let genres = Genre::query().order_by(Genre::name).get().await?;
     Ok(inertia::render(
         "Stories/Index",
         props! {
-            stories, genres, search, genre => filters.genre, completed => filters.completed,
+            stories, genres, search, genre => filters.genre, completed => filters.completed, landing => Option::<Genre>::None,
         },
     ))
+}
+
+pub async fn genre(Params(slug): Params<String>) -> laravel::Result<Page> {
+    let landing = Genre::query().filter(Genre::slug.eq(slug)).first_or_fail().await?;
+    let stories = Story::published()
+        .with(Story::author)
+        .filter(Story::id.is_in(genre_stories(landing.id)))
+        .order_by(Story::updated_at.desc())
+        .order_by(Story::id.desc())
+        .paginate(24)
+        .await?;
+    let title = format!("Truyện {}", landing.name);
+    crate::seo::listing(&format!("/the-loai/{}", landing.slug), &title, stories.current_page());
+    match landing.description.as_deref() {
+        Some(description) if !description.trim().is_empty() && stories.total() > 0 => {
+            head::merge(Head::new().description(crate::seo::excerpt(description, &title)));
+        }
+        _ => head::merge(Head::new().hidden_from_robots()),
+    }
+    let genres = Genre::query().order_by(Genre::name).get().await?;
+    Ok(inertia::render(
+        "Stories/Index",
+        props! {
+            stories, genres, search => "", genre => landing.id,
+            completed => Option::<bool>::None, landing,
+        },
+    ))
+}
+
+fn genre_stories(genre: u64) -> db::Builder {
+    db::table("genre_story")
+        .filter(col("genre_id").eq(genre))
+        .select(["story_id"])
 }
 
 pub async fn show(auth: Auth<User>, Params(slug): Params<String>) -> laravel::Result<Page> {
@@ -66,6 +103,7 @@ pub async fn show(auth: Auth<User>, Params(slug): Params<String>) -> laravel::Re
         .with((Story::author, Story::genres))
         .first_or_fail()
         .await?;
+    crate::seo::story(&story.title, &story.slug, &story.description);
     let chapters = db::table("chapters")
         .filter(Chapter::publication_filter(story.id))
         .select(["id", "title", "slug", "position"])

@@ -1,4 +1,4 @@
-import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { SitePageProps } from '../components/SiteHeader';
@@ -6,7 +6,7 @@ import StoryCover from '../components/StoryCover';
 
 type Story = { id: number; title: string; slug: string; completed: boolean };
 type CatalogStory = Story & { author_name: string; chapter_count: number };
-type Genre = { id: number; name: string };
+type Genre = { id: number; name: string; slug: string };
 
 interface Props {
     latest: {
@@ -39,7 +39,7 @@ function GenreLinks({ genres }: { genres: Genre[] }) {
             {genres.map((genre) => (
                 <li key={genre.id} className="min-w-0 border-b border-site-line">
                     <Link
-                        href={`/truyen?genre=${genre.id}`}
+                        href={`/the-loai/${genre.slug}`}
                         className="flex min-h-11 items-center gap-2 py-2 text-sm font-semibold text-site-text [overflow-wrap:anywhere] hover:text-site-link"
                     >
                         <span aria-hidden="true" className="text-site-link">
@@ -230,7 +230,6 @@ export default function Welcome({ latest, serials, completed, genres, featured }
     const { signedIn } = usePage<SitePageProps>().props;
     return (
         <div className="w-full">
-            <Head title="Vị Cam Quýt · Truyện chữ tiếng Việt" />
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <main id="noi-dung" className="grid min-w-0 grid-cols-1 gap-7 pt-6 pb-9 sm:gap-8 sm:pt-7">
                     <h1 className="sr-only">Vị Cam Quýt</h1>

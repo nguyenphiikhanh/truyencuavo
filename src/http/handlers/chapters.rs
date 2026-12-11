@@ -12,6 +12,14 @@ pub async fn show(Params((story_slug, chapter_slug)): Params<(String, String)>) 
         .filter(Chapter::slug.eq(chapter_slug))
         .first_or_fail()
         .await?;
+    crate::seo::chapter(
+        &story.title,
+        &story.slug,
+        &chapter.title,
+        &chapter.slug,
+        chapter.position,
+        &chapter.body,
+    );
     let previous = Chapter::published(story.id)
         .filter(Chapter::position.lt(chapter.position))
         .order_by(Chapter::position.desc())

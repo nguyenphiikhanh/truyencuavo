@@ -1,8 +1,9 @@
 import { Form, Head, Link } from '@inertiajs/react';
-import { button, field, Field, StoryForm } from '../components/editorial/forms';
+import { button, field, Field, publicationStatus, StoryForm } from '../components/editorial/forms';
 
 type Option = { id: number; name: string };
 interface Props {
+    publicationNow: string;
     openReports: number;
     authors: Option[];
     genres: Option[];
@@ -13,7 +14,7 @@ interface Props {
     };
 }
 
-export default function Admin({ authors, genres, stories, openReports }: Props) {
+export default function Admin({ authors, genres, stories, openReports, publicationNow }: Props) {
     return (
         <main className="mx-auto grid max-w-5xl gap-8 px-5 py-8 text-stone-900">
             <Head title="Quản trị · Vị Cam Quýt" />
@@ -22,6 +23,18 @@ export default function Admin({ authors, genres, stories, openReports }: Props) 
             </Link>
             <h1 className="font-serif text-4xl">Quản trị truyện</h1>
             <nav aria-label="Công cụ quản trị" className="flex flex-wrap gap-3">
+                <Link
+                    href="/admin/tac-gia"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Tác giả
+                </Link>
+                <Link
+                    href="/admin/the-loai"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Thể loại
+                </Link>
                 <Link
                     href="/admin/bao-loi"
                     className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
@@ -65,7 +78,7 @@ export default function Admin({ authors, genres, stories, openReports }: Props) 
                                 >
                                     <span>{story.title}</span>
                                     <span className="text-sm text-stone-600">
-                                        {story.published_at ? 'Công khai' : 'Riêng tư'}
+                                        {publicationStatus(story.published_at, publicationNow)}
                                     </span>
                                 </Link>
                             </li>

@@ -2,6 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
+use super::publication;
 use crate::models::{AdminAuditLog, Author, Chapter, Genre, Story, User};
 
 #[laravel::input]
@@ -19,6 +20,8 @@ pub struct StoryInput {
     completed: bool,
     #[serde(default)]
     published: bool,
+    #[validate(date_format("%Y-%m-%dT%H:%M"))]
+    publish_at: Option<String>,
     #[serde(default)]
     #[validate(bail, max_items(30), each(exists(Genre::id)))]
     genre_ids: Vec<u64>,
@@ -35,7 +38,7 @@ pub async fn edit(story: Story) -> laravel::Result<Page> {
         .await?;
     Ok(inertia::render(
         "Editorial/Story",
-        props! { story, authors, genres, selected, chapters },
+        props! { publicationNow => laravel::now().timestamp(), story, authors, genres, selected, chapters },
     ))
 }
 
@@ -43,7 +46,8 @@ pub async fn store(
     Authenticated(actor): Authenticated<User>,
     Valid(input): Valid<StoryInput>,
 ) -> laravel::Result<Redirect> {
-    let published_at = input.published.then(laravel::now);
+    let now = laravel::now().timestamp();
+    let published_at = publication::resolve(input.published, input.publish_at.as_deref(), None, now)?;
     let id = laravel::db::transaction(async |_| {
         let story = create!(Story {
             title: &input.title,
@@ -55,8 +59,8 @@ pub async fn store(
         })
         .await?;
         story.genres().sync(&input.genre_ids).await?;
-        if input.published {
-            AdminAuditLog::record(actor.id, "published", "story", story.id).await?;
+        if let Some(action) = publication::action(None, published_at, now) {
+            AdminAuditLog::record(actor.id, action, "story", story.id).await?;
         }
         Ok(story.id)
     })
@@ -75,10 +79,9 @@ pub async fn update(
             .lock_for_update()
             .first_or_fail()
             .await?;
-        let was_published = story.published_at.is_some();
-        let published_at = input
-            .published
-            .then(|| story.published_at.unwrap_or_else(|| laravel::now().timestamp()));
+        let now = laravel::now().timestamp();
+        let previous = story.published_at;
+        let published_at = publication::resolve(input.published, input.publish_at.as_deref(), previous, now)?;
         update!(story {
             title: &input.title,
             slug: &input.slug,
@@ -89,8 +92,7 @@ pub async fn update(
         })
         .await?;
         story.genres().sync(&input.genre_ids).await?;
-        if was_published != input.published {
-            let action = if input.published { "published" } else { "unpublished" };
+        if let Some(action) = publication::action(previous, published_at, now) {
             AdminAuditLog::record(actor.id, action, "story", story.id).await?;
         }
         Ok(story.id)

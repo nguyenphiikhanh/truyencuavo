@@ -1,4 +1,4 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form, Link } from '@inertiajs/react';
 
 import StoryCover from '../../components/StoryCover';
 
@@ -12,14 +12,31 @@ interface Props {
     search: string;
     genre: number | null;
     completed: boolean | null;
+    landing: { name: string; slug: string; description: string | null } | null;
 }
 
-export default function Index({ stories, genres, search, genre, completed }: Props) {
+export default function Index({ stories, genres, search, genre, completed, landing }: Props) {
     return (
         <main id="noi-dung" className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:px-6 text-site-text">
-            <Head title="Danh mục truyện · Vị Cam Quýt" />
-            <h1 className="text-3xl font-bold tracking-tight">Danh mục truyện</h1>
-            <Form action="/truyen" method="get" className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
+            <div className="grid gap-2">
+                {landing && (
+                    <Link href="/truyen" className="inline-flex min-h-11 w-fit items-center text-site-link underline">
+                        Danh mục truyện
+                    </Link>
+                )}
+                <h1 className="text-3xl font-bold tracking-tight">
+                    {landing ? `Truyện ${landing.name}` : 'Danh mục truyện'}
+                </h1>
+                {landing?.description && (
+                    <p className="max-w-prose whitespace-pre-line text-site-muted">{landing.description}</p>
+                )}
+            </div>
+            <Form
+                key={JSON.stringify([search, genre, completed])}
+                action="/truyen"
+                method="get"
+                className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end"
+            >
                 {({ processing }) => (
                     <>
                         <label className="grid gap-1 text-sm font-medium">

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
 interface Props {
     ranked: { title: string; slug: string; reader_count: number }[];
@@ -11,7 +11,6 @@ const tab =
 export default function Rankings({ ranked, period }: Props) {
     return (
         <main id="noi-dung" className="mx-auto grid w-full max-w-3xl gap-5 px-4 py-8 sm:px-6">
-            <Head title="Bảng xếp hạng · Vị Cam Quýt" />
             <h1 className="text-3xl font-bold">Bảng xếp hạng</h1>
             <nav aria-label="Khoảng thời gian" className="flex flex-wrap gap-3">
                 <Link href="/xep-hang" aria-current={period === 'day' ? 'page' : undefined} className={tab}>

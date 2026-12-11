@@ -1,9 +1,11 @@
-import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 
 import ContentReportForm from '../../components/ContentReportForm';
 import type { SitePageProps } from '../../components/SiteHeader';
 import StoryRating from '../../components/StoryRating';
 import StoryCover from '../../components/StoryCover';
+
+import StoryBreadcrumbs from '../../components/StoryBreadcrumbs';
 
 interface Props {
     story: {
@@ -12,7 +14,7 @@ interface Props {
         description: string;
         completed: boolean;
         author: { name: string };
-        genres: { id: number; name: string }[];
+        genres: { id: number; name: string; slug: string }[];
     };
     related: { id: number; title: string; slug: string }[];
     followed: boolean;
@@ -36,10 +38,7 @@ export default function Show({
     const { signedIn } = usePage<SitePageProps>().props;
     return (
         <main id="noi-dung" className="mx-auto grid w-full max-w-3xl gap-6 px-4 py-8 sm:px-6 text-site-text">
-            <Head title={`${story.title} · Vị Cam Quýt`} />
-            <Link href="/truyen" className="inline-flex min-h-11 w-fit items-center text-site-link underline">
-                Danh mục truyện
-            </Link>
+            <StoryBreadcrumbs story={story} />
             <header className="grid items-start gap-5 rounded-2xl border border-site-line bg-site-surface p-4 sm:grid-cols-[9rem_1fr] sm:p-6">
                 <div className="mx-auto w-32 overflow-hidden rounded-lg border border-site-line sm:w-full">
                     <StoryCover slug={story.slug} title={story.title} />
@@ -54,7 +53,7 @@ export default function Show({
                             {story.genres.map((genre) => (
                                 <li key={genre.id}>
                                     <Link
-                                        href={`/truyen?genre=${genre.id}`}
+                                        href={`/the-loai/${genre.slug}`}
                                         className="inline-flex min-h-11 items-center rounded-lg bg-site-soft px-3 text-sm text-site-link"
                                     >
                                         {genre.name}

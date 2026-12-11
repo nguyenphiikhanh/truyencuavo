@@ -9,9 +9,17 @@ export type StoryFields = {
     author_id: number;
     completed: boolean;
     published: boolean;
+    publish_at: string;
     genre_ids: number[];
 };
-export type ChapterFields = { title: string; slug: string; position: number; body: string; published: boolean };
+export type ChapterFields = {
+    title: string;
+    slug: string;
+    position: number;
+    body: string;
+    published: boolean;
+    publish_at: string;
+};
 
 export const field = 'min-h-11 w-full rounded-lg border border-stone-400 bg-white px-3 text-base';
 export const button = 'min-h-11 rounded-lg bg-orange-800 px-4 font-medium text-white disabled:opacity-60';
@@ -27,6 +35,63 @@ export function Field({ label, error, children }: { label: string; error?: strin
                 </span>
             )}
         </label>
+    );
+}
+
+const vietnamDateTime = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+});
+
+export function scheduledDate(date: string | null, now: string) {
+    return date && Date.parse(date) > Date.parse(now) ? vietnamDateTime.format(new Date(date)).replace(' ', 'T') : '';
+}
+
+export function publicationStatus(date: string | null, now: string) {
+    if (!date) return 'Riêng tư';
+    const schedule = scheduledDate(date, now);
+    return schedule ? `Đã lên lịch · ${schedule.replace('T', ' ')} (giờ Việt Nam)` : 'Công khai';
+}
+
+function PublicationFields({
+    published,
+    schedule,
+    error,
+    onToggle,
+    onSchedule,
+    label,
+}: {
+    published: boolean;
+    schedule: string;
+    error?: string;
+    onToggle: (checked: boolean) => void;
+    onSchedule: (schedule: string) => void;
+    label: string;
+}) {
+    return (
+        <div className="grid gap-2">
+            <label className="inline-flex min-h-11 items-center gap-2">
+                <input type="checkbox" checked={published} onChange={(event) => onToggle(event.target.checked)} />
+                {label}
+            </label>
+            {published && (
+                <>
+                    <Field label="Giờ xuất bản (giờ Việt Nam)" error={error}>
+                        <input
+                            className={field}
+                            type="datetime-local"
+                            value={schedule}
+                            onChange={(event) => onSchedule(event.target.value)}
+                        />
+                    </Field>
+                    <p className="text-sm text-stone-600">Để trống để công khai ngay sau khi lưu.</p>
+                </>
+            )}
+        </div>
     );
 }
 
@@ -49,6 +114,7 @@ export function StoryForm({
             author_id: 0,
             completed: false,
             published: false,
+            publish_at: '',
             genre_ids: [],
         },
     );
@@ -141,14 +207,16 @@ export function StoryForm({
                 />
                 Truyện hoàn thành
             </label>
-            <label className="inline-flex min-h-11 items-center gap-2">
-                <input
-                    type="checkbox"
-                    checked={form.data.published}
-                    onChange={(event) => form.setData('published', event.target.checked)}
-                />
-                Công khai truyện
-            </label>
+            <PublicationFields
+                label="Công khai truyện"
+                published={form.data.published}
+                schedule={form.data.publish_at}
+                error={form.errors.publish_at}
+                onToggle={(published) =>
+                    form.setData({ ...form.data, published, publish_at: published ? form.data.publish_at : '' })
+                }
+                onSchedule={(schedule) => form.setData('publish_at', schedule)}
+            />
             <button className={button} disabled={form.processing || authors.length === 0}>
                 {form.processing ? 'Đang lưu…' : 'Lưu truyện'}
             </button>
@@ -167,7 +235,9 @@ export function ChapterForm({
     initial?: ChapterFields;
     position: number;
 }) {
-    const form = useForm<ChapterFields>(initial ?? { title: '', slug: '', position, body: '', published: false });
+    const form = useForm<ChapterFields>(
+        initial ?? { title: '', slug: '', position, body: '', published: false, publish_at: '' },
+    );
 
     return (
         <form
@@ -215,14 +285,16 @@ export function ChapterForm({
                     onChange={(event) => form.setData('body', event.target.value)}
                 />
             </Field>
-            <label className="inline-flex min-h-11 items-center gap-2">
-                <input
-                    type="checkbox"
-                    checked={form.data.published}
-                    onChange={(event) => form.setData('published', event.target.checked)}
-                />
-                Công khai chương
-            </label>
+            <PublicationFields
+                label="Công khai chương"
+                published={form.data.published}
+                schedule={form.data.publish_at}
+                error={form.errors.publish_at}
+                onToggle={(published) =>
+                    form.setData({ ...form.data, published, publish_at: published ? form.data.publish_at : '' })
+                }
+                onSchedule={(schedule) => form.setData('publish_at', schedule)}
+            />
             <button className={button} disabled={form.processing}>
                 {form.processing ? 'Đang lưu…' : 'Lưu chương'}
             </button>

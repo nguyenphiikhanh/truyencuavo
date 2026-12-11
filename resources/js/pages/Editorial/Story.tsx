@@ -1,8 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
-import { ChapterForm, StoryForm } from '../../components/editorial/forms';
+import { ChapterForm, publicationStatus, scheduledDate, StoryForm } from '../../components/editorial/forms';
 
 type Option = { id: number; name: string };
 interface Props {
+    publicationNow: string;
     story: {
         id: number;
         title: string;
@@ -18,7 +19,7 @@ interface Props {
     chapters: { id: number; title: string; position: number; published_at: string | null }[];
 }
 
-export default function Story({ story, authors, genres, selected, chapters }: Props) {
+export default function Story({ story, authors, genres, selected, chapters, publicationNow }: Props) {
     return (
         <main className="mx-auto grid max-w-3xl gap-8 px-5 py-8 text-stone-900">
             <Head title={`Biên tập ${story.title} · Vị Cam Quýt`} />
@@ -33,6 +34,7 @@ export default function Story({ story, authors, genres, selected, chapters }: Pr
                 initial={{
                     ...story,
                     published: story.published_at !== null,
+                    publish_at: scheduledDate(story.published_at, publicationNow),
                     genre_ids: selected.map((item) => item.id),
                 }}
             />
@@ -50,7 +52,7 @@ export default function Story({ story, authors, genres, selected, chapters }: Pr
                                         {chapter.position}. {chapter.title}
                                     </span>
                                     <span className="text-sm text-stone-600">
-                                        {chapter.published_at ? 'Công khai' : 'Riêng tư'}
+                                        {publicationStatus(chapter.published_at, publicationNow)}
                                     </span>
                                 </Link>
                             </li>

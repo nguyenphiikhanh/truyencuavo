@@ -1,10 +1,12 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import ChapterDiscussion, { type ChapterComments } from '../../components/ChapterDiscussion';
 import ReadingProgress from '../../components/ReadingProgress';
 import ContentReportForm from '../../components/ContentReportForm';
 import type { SitePageProps } from '../../components/SiteHeader';
+
+import StoryBreadcrumbs from '../../components/StoryBreadcrumbs';
 
 interface Props {
     story: { slug: string; title: string };
@@ -65,10 +67,7 @@ export default function Read({ story, chapter, body, previous, next, comments }:
 
     return (
         <main id="noi-dung" className="mx-auto grid w-full max-w-[74ch] gap-6 px-4 py-8 sm:px-6">
-            <Head title={`Chương ${chapter.position} – ${story.title} · Vị Cam Quýt`} />
-            <Link href={`/truyen/${story.slug}`} className="inline-flex min-h-11 w-fit items-center underline">
-                {story.title} · Mục lục
-            </Link>
+            <StoryBreadcrumbs story={story} chapter={`Chương ${chapter.position} · ${chapter.title}`} />
             <header>
                 <p>Chương {chapter.position}</p>
                 <h1 className="text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">{chapter.title}</h1>

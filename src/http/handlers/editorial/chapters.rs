@@ -2,6 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
+use super::publication;
 use crate::models::{AdminAuditLog, Chapter, Story, User};
 
 #[laravel::input]
@@ -17,13 +18,15 @@ pub struct ChapterInput {
     body: String,
     #[serde(default)]
     published: bool,
+    #[validate(date_format("%Y-%m-%dT%H:%M"))]
+    publish_at: Option<String>,
 }
 
 pub async fn edit(chapter: Chapter) -> laravel::Result<Page> {
     let story = Story::find_or_fail(chapter.story_id).await?;
     Ok(inertia::render(
         "Editorial/Chapter",
-        props! { story, chapter, body => chapter.body },
+        props! { publicationNow => laravel::now().timestamp(), story, chapter, body => chapter.body },
     ))
 }
 
@@ -32,6 +35,8 @@ pub async fn store(
     story: Story,
     Valid(input): Valid<ChapterInput>,
 ) -> laravel::Result<Redirect> {
+    let now = laravel::now().timestamp();
+    let published_at = publication::resolve(input.published, input.publish_at.as_deref(), None, now)?;
     let result = laravel::db::transaction(async |_| {
         let chapter = create!(Chapter {
             story_id: story.id,
@@ -39,17 +44,17 @@ pub async fn store(
             slug: input.slug,
             position: input.position,
             body: input.body,
-            published_at: input.published.then(laravel::now),
+            published_at,
         })
         .await?;
-        if input.published {
+        if published_at.is_some_and(|date| date <= now) {
             update!(Story::query().filter(Story::id.eq(story.id)) {
                 updated_at: laravel::now(),
             })
             .await?;
         }
-        if input.published {
-            AdminAuditLog::record(actor.id, "published", "chapter", chapter.id).await?;
+        if let Some(action) = publication::action(None, published_at, now) {
+            AdminAuditLog::record(actor.id, action, "chapter", chapter.id).await?;
         }
         Ok(chapter.id)
     })
@@ -68,10 +73,9 @@ pub async fn update(
             .lock_for_update()
             .first_or_fail()
             .await?;
-        let was_published = chapter.published_at.is_some();
-        let published_at = input
-            .published
-            .then(|| chapter.published_at.unwrap_or_else(|| laravel::now().timestamp()));
+        let now = laravel::now().timestamp();
+        let previous = chapter.published_at;
+        let published_at = publication::resolve(input.published, input.publish_at.as_deref(), previous, now)?;
         update!(chapter {
             title: input.title,
             slug: input.slug,
@@ -80,14 +84,13 @@ pub async fn update(
             published_at,
         })
         .await?;
-        if input.published || was_published {
+        if [previous, published_at].into_iter().flatten().any(|date| date <= now) {
             update!(Story::query().filter(Story::id.eq(chapter.story_id)) {
                 updated_at: laravel::now(),
             })
             .await?;
         }
-        if was_published != input.published {
-            let action = if input.published { "published" } else { "unpublished" };
+        if let Some(action) = publication::action(previous, published_at, now) {
             AdminAuditLog::record(actor.id, action, "chapter", chapter.id).await?;
         }
         Ok(chapter.id)
