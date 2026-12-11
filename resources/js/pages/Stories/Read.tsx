@@ -1,10 +1,16 @@
-import { Head, Link } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
+
+import ChapterDiscussion, { type ChapterComments } from '../../components/ChapterDiscussion';
+import ReadingProgress from '../../components/ReadingProgress';
+import ContentReportForm from '../../components/ContentReportForm';
+import type { SitePageProps } from '../../components/SiteHeader';
 
 interface Props {
     story: { slug: string; title: string };
-    chapter: { title: string; position: number };
+    chapter: { slug: string; title: string; position: number };
     body: string;
+    comments: ChapterComments;
     previous: string | null;
     next: string | null;
 }
@@ -19,7 +25,10 @@ const defaultSettings = { theme: 'site', font: 18, spacing: 1.8 } as const;
 type Settings = { theme: keyof typeof themes; font: number; spacing: number };
 const storageKey = 'vi-cam-quyt-reader';
 
-export default function Read({ story, chapter, body, previous, next }: Props) {
+export default function Read({ story, chapter, body, previous, next, comments }: Props) {
+    const article = useRef<HTMLElement>(null);
+    const { signedIn } = usePage<SitePageProps>().props;
+    const progressEndpoint = `/truyen/${story.slug}/chuong/${chapter.slug}/tien-do`;
     const [settings, setSettings] = useState<Settings>(defaultSettings);
     const [ready, setReady] = useState(false);
 
@@ -109,11 +118,13 @@ export default function Read({ story, chapter, body, previous, next }: Props) {
                 </div>
             </details>
             <article
+                ref={article}
                 className={`rounded-2xl border p-4 whitespace-pre-wrap [overflow-wrap:anywhere] sm:p-6 ${themes[settings.theme]}`}
                 style={{ fontSize: settings.font, lineHeight: settings.spacing }}
             >
                 {body}
             </article>
+            {signedIn && <ReadingProgress key={progressEndpoint} endpoint={progressEndpoint} />}
             <nav aria-label="Điều hướng chương" className="flex flex-wrap justify-between gap-4">
                 {previous && (
                     <Link
@@ -132,6 +143,13 @@ export default function Read({ story, chapter, body, previous, next }: Props) {
                     </Link>
                 )}
             </nav>
+            <ChapterDiscussion
+                key={progressEndpoint}
+                endpoint={`/truyen/${story.slug}/chuong/${chapter.slug}/binh-luan`}
+                article={article}
+                comments={comments}
+            />
+            <ContentReportForm story={story.slug} chapter={chapter.slug} />
         </main>
     );
 }

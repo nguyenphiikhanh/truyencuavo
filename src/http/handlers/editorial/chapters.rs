@@ -2,7 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
-use crate::models::{Chapter, Story};
+use crate::models::{AdminAuditLog, Chapter, Story, User};
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -27,7 +27,11 @@ pub async fn edit(chapter: Chapter) -> laravel::Result<Page> {
     ))
 }
 
-pub async fn store(story: Story, Valid(input): Valid<ChapterInput>) -> laravel::Result<Redirect> {
+pub async fn store(
+    Authenticated(actor): Authenticated<User>,
+    story: Story,
+    Valid(input): Valid<ChapterInput>,
+) -> laravel::Result<Redirect> {
     let result = laravel::db::transaction(async |_| {
         let chapter = create!(Chapter {
             story_id: story.id,
@@ -44,18 +48,30 @@ pub async fn store(story: Story, Valid(input): Valid<ChapterInput>) -> laravel::
             })
             .await?;
         }
+        if input.published {
+            AdminAuditLog::record(actor.id, "published", "chapter", chapter.id).await?;
+        }
         Ok(chapter.id)
     })
     .await;
     redirect_to_chapter(result)
 }
 
-pub async fn update(mut chapter: Chapter, Valid(input): Valid<ChapterInput>) -> laravel::Result<Redirect> {
-    let published_at = input
-        .published
-        .then(|| chapter.published_at.unwrap_or_else(|| laravel::now().timestamp()));
-    let affects_public_story = input.published || chapter.published_at.is_some();
+pub async fn update(
+    Authenticated(actor): Authenticated<User>,
+    chapter: Chapter,
+    Valid(input): Valid<ChapterInput>,
+) -> laravel::Result<Redirect> {
     let result = laravel::db::transaction(async |_| {
+        let mut chapter = Chapter::query()
+            .filter(Chapter::id.eq(chapter.id))
+            .lock_for_update()
+            .first_or_fail()
+            .await?;
+        let was_published = chapter.published_at.is_some();
+        let published_at = input
+            .published
+            .then(|| chapter.published_at.unwrap_or_else(|| laravel::now().timestamp()));
         update!(chapter {
             title: input.title,
             slug: input.slug,
@@ -64,11 +80,15 @@ pub async fn update(mut chapter: Chapter, Valid(input): Valid<ChapterInput>) -> 
             published_at,
         })
         .await?;
-        if affects_public_story {
+        if input.published || was_published {
             update!(Story::query().filter(Story::id.eq(chapter.story_id)) {
                 updated_at: laravel::now(),
             })
             .await?;
+        }
+        if was_published != input.published {
+            let action = if input.published { "published" } else { "unpublished" };
+            AdminAuditLog::record(actor.id, action, "chapter", chapter.id).await?;
         }
         Ok(chapter.id)
     })

@@ -3,7 +3,7 @@ use laravel::hash::Password;
 use laravel::inertia::{self, Inertia, Page, props};
 use laravel::prelude::*;
 
-use crate::models::User;
+use crate::models::{AUTH_SESSION_VERSION, User};
 
 #[laravel::input]
 #[validate(anyone)]
@@ -19,8 +19,13 @@ pub async fn create() -> Page {
     inertia::render("Auth", props! { registering => false })
 }
 
-pub async fn store(auth: Auth<User>, Valid(form): Valid<Login>) -> laravel::Result<Redirect> {
-    auth.attempt(&form.username, &form.password).await?;
+pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Login>) -> laravel::Result<Redirect> {
+    let user = auth.attempt(&form.username, &form.password).await?;
+    if user.is_locked {
+        auth.logout().await?;
+        laravel::validation::invalid!(username => "Tài khoản đã bị khóa.");
+    }
+    session.put(AUTH_SESSION_VERSION, user.session_version);
     Ok(Redirect::intended(crate::http::handlers::account::show, ()))
 }
 

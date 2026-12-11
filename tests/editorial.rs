@@ -88,5 +88,15 @@ async fn admin_can_edit_and_publish_a_story_and_its_chapter(app: Application) ->
         .assert_redirect();
     app.get(public_page).await.assert_not_found();
 
+    app.get("/admin/nhat-ky")
+        .acting_as(&admin)
+        .await
+        .assert_inertia()
+        .has_count("entries.data", 3)
+        .equals("entries.data.0.action", "unpublished")
+        .equals("entries.data.0.resource", "story")
+        .equals("entries.data.1.action", "published")
+        .equals("entries.data.1.resource", "chapter");
+
     Ok(())
 }

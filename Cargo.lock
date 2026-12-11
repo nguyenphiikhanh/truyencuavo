@@ -3699,6 +3699,7 @@ dependencies = [
  "thiserror",
  "tokio",
  "tracing",
+ "unicode-segmentation",
 ]
 
 [[package]]

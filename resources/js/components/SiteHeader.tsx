@@ -9,6 +9,7 @@ const links = [
     { href: '/truyen', label: 'Danh sách truyện' },
     { href: '/truyen?completed=false', label: 'Đang ra' },
     { href: '/truyen?completed=true', label: 'Hoàn thành' },
+    { href: '/xep-hang', label: 'Xếp hạng' },
     { href: '/#the-loai', label: 'Thể loại' },
 ];
 
@@ -54,7 +55,10 @@ export default function SiteHeader() {
                     className="flex flex-wrap items-center gap-x-3 gap-y-0 border-t border-site-line pt-0.5 text-xs font-semibold sm:gap-x-7 sm:text-sm"
                 >
                     {links.map(({ href, label }) => {
-                        const active = href === activeUrl || (href === '/' && atHome);
+                        const active =
+                            href === activeUrl ||
+                            (href === '/xep-hang' && activeUrl.startsWith('/xep-hang?')) ||
+                            (href === '/' && atHome);
                         return (
                             <Link
                                 key={href}
@@ -66,6 +70,15 @@ export default function SiteHeader() {
                             </Link>
                         );
                     })}
+                    {props.signedIn && (
+                        <Link
+                            href="/tu-truyen"
+                            aria-current={activeUrl === '/tu-truyen' ? 'page' : undefined}
+                            className="inline-flex min-h-11 items-center border-b-2 border-transparent px-0.5 hover:text-site-link aria-[current=page]:border-site-link aria-[current=page]:text-site-link"
+                        >
+                            Tủ truyện
+                        </Link>
+                    )}
                     <Link
                         href="/#tim-truyen"
                         className="inline-flex min-h-11 items-center border-b-2 border-transparent px-0.5 hover:text-site-link"

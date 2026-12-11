@@ -1,5 +1,8 @@
-import { Head, Link } from '@inertiajs/react';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 
+import ContentReportForm from '../../components/ContentReportForm';
+import type { SitePageProps } from '../../components/SiteHeader';
+import StoryRating from '../../components/StoryRating';
 import StoryCover from '../../components/StoryCover';
 
 interface Props {
@@ -11,10 +14,26 @@ interface Props {
         author: { name: string };
         genres: { id: number; name: string }[];
     };
+    related: { id: number; title: string; slug: string }[];
+    followed: boolean;
+    ratingCount: number;
+    ratingAverage: number | null;
+    myRating: number | null;
+    resumeChapter: string | null;
     chapters: { id: number; slug: string; title: string; position: number }[];
 }
 
-export default function Show({ story, chapters }: Props) {
+export default function Show({
+    story,
+    chapters,
+    followed,
+    resumeChapter,
+    ratingCount,
+    ratingAverage,
+    myRating,
+    related,
+}: Props) {
+    const { signedIn } = usePage<SitePageProps>().props;
     return (
         <main id="noi-dung" className="mx-auto grid w-full max-w-3xl gap-6 px-4 py-8 sm:px-6 text-site-text">
             <Head title={`${story.title} · Vị Cam Quýt`} />
@@ -47,14 +66,32 @@ export default function Show({ story, chapters }: Props) {
                     <p className="whitespace-pre-line [overflow-wrap:anywhere]">{story.description}</p>
                 </div>
             </header>
-            {chapters[0] && (
-                <Link
-                    href={`/truyen/${story.slug}/chuong/${chapters[0].slug}`}
-                    className="inline-flex min-h-11 w-fit items-center rounded-lg bg-site-action px-4 font-medium text-site-on-action"
-                >
-                    Đọc từ đầu
-                </Link>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+                {(resumeChapter || chapters[0]) && (
+                    <Link
+                        href={`/truyen/${story.slug}/chuong/${resumeChapter ?? chapters[0].slug}`}
+                        className="inline-flex min-h-11 items-center rounded-lg bg-site-action px-4 font-medium text-site-on-action hover:bg-site-action-hover"
+                    >
+                        {resumeChapter ? 'Đọc tiếp' : 'Đọc từ đầu'}
+                    </Link>
+                )}
+                {signedIn && (
+                    <Form
+                        action={`/truyen/${story.slug}/theo-doi`}
+                        method={followed ? 'delete' : 'post'}
+                        options={{ preserveScroll: true }}
+                    >
+                        {({ processing }) => (
+                            <button
+                                disabled={processing}
+                                className="min-h-11 rounded-lg border border-site-line bg-site-surface px-4 font-medium text-site-link hover:bg-site-soft disabled:opacity-60"
+                            >
+                                {processing ? 'Đang cập nhật…' : followed ? 'Bỏ theo dõi' : 'Theo dõi truyện'}
+                            </button>
+                        )}
+                    </Form>
+                )}
+            </div>
             <section aria-labelledby="chapters">
                 <h2 id="chapters" className="mb-3 text-2xl font-bold tracking-tight">
                     Danh sách chương
@@ -76,6 +113,27 @@ export default function Show({ story, chapters }: Props) {
                     <p className="text-site-muted">Truyện chưa có chương công khai.</p>
                 )}
             </section>
+            {!!related.length && (
+                <section aria-labelledby="related-title" className="grid gap-3">
+                    <h2 id="related-title" className="text-2xl font-bold">
+                        Truyện liên quan
+                    </h2>
+                    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {related.map((item) => (
+                            <li key={item.id}>
+                                <Link
+                                    href={`/truyen/${item.slug}`}
+                                    className="flex min-h-11 items-center rounded-xl border border-site-line bg-site-surface p-3 font-semibold hover:bg-site-soft"
+                                >
+                                    {item.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+            <StoryRating slug={story.slug} count={ratingCount} average={ratingAverage} own={myRating} />
+            <ContentReportForm story={story.slug} />
         </main>
     );
 }

@@ -8,7 +8,18 @@ import { createInertiaApp, router } from '@inertiajs/react';
 
 import SiteLayout from './layouts/SiteLayout';
 
-const sitePages = new Set(['Welcome', 'Stories/Index', 'Stories/Show', 'Stories/Read', 'Auth', 'Account', 'Error']);
+const sitePages = new Set([
+    'Welcome',
+    'Library/Follows',
+    'Library/History',
+    'Stories/Index',
+    'Stories/Show',
+    'Stories/Read',
+    'Stories/Rankings',
+    'Auth',
+    'Account',
+    'Error',
+]);
 
 void createInertiaApp({
     serverHead: true,

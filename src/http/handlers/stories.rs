@@ -1,8 +1,9 @@
-use laravel::db;
+use laravel::auth::Auth;
+use laravel::db::{self, col};
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
-use crate::models::{Author, Chapter, Genre, Story};
+use crate::models::{Author, Chapter, Genre, Story, User};
 
 #[derive(db::FromRow, serde::Serialize)]
 struct ChapterSummary {
@@ -59,7 +60,7 @@ pub async fn index(Query(filters): Query<StoryFilters>) -> laravel::Result<Page>
     ))
 }
 
-pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
+pub async fn show(auth: Auth<User>, Params(slug): Params<String>) -> laravel::Result<Page> {
     let story = Story::published()
         .filter(Story::slug.eq(slug))
         .with((Story::author, Story::genres))
@@ -72,5 +73,45 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
         .get::<ChapterSummary>()
         .await?;
 
-    Ok(inertia::render("Stories/Show", props! { story, chapters }))
+    let shared_genres = db::table("genre_story")
+        .filter(col("story_id").eq(story.id))
+        .select(["genre_id"]);
+    let related_ids = db::table("genre_story")
+        .filter(col("genre_id").is_in(shared_genres))
+        .select(["story_id"]);
+    let related = Story::published()
+        .filter(Story::id.ne(story.id) & Story::id.is_in(related_ids))
+        .order_by(Story::updated_at.desc())
+        .order_by(Story::id.desc())
+        .limit(6)
+        .get()
+        .await?;
+    let ratings = db::table("story_ratings").filter(col("story_id").eq(story.id));
+    let rating_count = ratings.count().await?;
+    let rating_average = ratings
+        .value::<Option<u64>>(db::raw!("CAST(ROUND(AVG(score) * 10) AS UNSIGNED)"))
+        .await?
+        .flatten();
+    let mut my_rating = None;
+    let mut followed = false;
+    let mut resume_chapter = None;
+    if let Some(user) = auth.user().await? {
+        my_rating = ratings.filter(col("user_id").eq(user.id)).value::<u8>("score").await?;
+        let for_reader = col("user_id").eq(user.id) & col("story_id").eq(story.id);
+        followed = db::table("story_follows").filter(for_reader.clone()).exists().await?;
+        let chapter_id = db::table("reading_progress")
+            .filter(for_reader)
+            .value::<Option<u64>>("chapter_id")
+            .await?
+            .flatten();
+        resume_chapter = chapters
+            .iter()
+            .find(|chapter| Some(chapter.id) == chapter_id)
+            .map(|chapter| chapter.slug.as_str());
+    }
+
+    Ok(inertia::render(
+        "Stories/Show",
+        props! { story, chapters, followed, resumeChapter => resume_chapter, ratingCount => rating_count, ratingAverage => rating_average, myRating => my_rating, related },
+    ))
 }

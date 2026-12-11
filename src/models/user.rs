@@ -14,6 +14,11 @@ pub struct User {
     pub email: Option<String>,
     #[default]
     pub is_admin: bool,
+    #[default]
+    pub is_locked: bool,
+    #[default]
+    #[serde(skip)]
+    pub session_version: u64,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
     pub password: PasswordHash,
@@ -23,12 +28,14 @@ pub struct User {
     pub updated_at: Timestamp,
 }
 
+pub const AUTH_SESSION_VERSION: &str = "auth_session_version";
+
 pub struct UserPolicy;
 
 #[policy]
 impl UserPolicy {
     pub fn access_admin(user: &User, _: &User) -> bool {
-        user.is_admin
+        user.is_admin && !user.is_locked
     }
 }
 

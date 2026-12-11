@@ -1,4 +1,4 @@
-use laravel::db::Builder;
+use laravel::db::{Builder, Condition};
 use laravel::model::{BelongsTo, BelongsToMany, HasMany, model};
 use laravel::time::Timestamp;
 
@@ -26,6 +26,10 @@ pub struct Story {
 
 impl Story {
     pub fn published() -> Builder<Self> {
-        Self::query().filter(Self::published_at.le(laravel::now()))
+        Self::query().filter(Self::published_filter())
+    }
+
+    pub fn published_filter() -> Condition {
+        Self::published_at.le(laravel::now())
     }
 }

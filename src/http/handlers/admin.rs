@@ -1,6 +1,6 @@
 use laravel::inertia::{self, Page, props};
 
-use crate::models::{Author, Genre, Story};
+use crate::models::{Author, ContentReport, Genre, Story};
 
 pub async fn show() -> laravel::Result<Page> {
     let stories = Story::query()
@@ -11,5 +11,13 @@ pub async fn show() -> laravel::Result<Page> {
     let authors = Author::query().order_by(Author::name).get().await?;
     let genres = Genre::query().order_by(Genre::name).get().await?;
 
-    Ok(inertia::render("Admin", props! { stories, authors, genres }))
+    let open_reports = ContentReport::query()
+        .filter(ContentReport::status.ne("resolved"))
+        .count()
+        .await?;
+
+    Ok(inertia::render(
+        "Admin",
+        props! { stories, authors, genres, openReports => open_reports },
+    ))
 }

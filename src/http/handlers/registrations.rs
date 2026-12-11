@@ -5,7 +5,7 @@ use laravel::model::create;
 use laravel::prelude::*;
 use laravel::validation::invalid;
 
-use crate::models::User;
+use crate::models::{AUTH_SESSION_VERSION, User};
 
 #[laravel::input]
 #[validate(anyone)]
@@ -20,7 +20,7 @@ pub async fn create() -> Page {
     inertia::render("Auth", props! { registering => true })
 }
 
-pub async fn store(auth: Auth<User>, Valid(form): Valid<Registration>) -> laravel::Result<Redirect> {
+pub async fn store(auth: Auth<User>, session: Session, Valid(form): Valid<Registration>) -> laravel::Result<Redirect> {
     let result = create!(User {
         name: &form.username,
         username: &form.username,
@@ -36,5 +36,6 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<Registration>) -> larave
     };
 
     auth.login(&user).await?;
+    session.put(AUTH_SESSION_VERSION, user.session_version);
     Ok(Redirect::to("/tai-khoan"))
 }

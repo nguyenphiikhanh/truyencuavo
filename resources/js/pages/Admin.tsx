@@ -3,6 +3,7 @@ import { button, field, Field, StoryForm } from '../components/editorial/forms';
 
 type Option = { id: number; name: string };
 interface Props {
+    openReports: number;
     authors: Option[];
     genres: Option[];
     stories: {
@@ -12,7 +13,7 @@ interface Props {
     };
 }
 
-export default function Admin({ authors, genres, stories }: Props) {
+export default function Admin({ authors, genres, stories, openReports }: Props) {
     return (
         <main className="mx-auto grid max-w-5xl gap-8 px-5 py-8 text-stone-900">
             <Head title="Quản trị · Vị Cam Quýt" />
@@ -20,6 +21,38 @@ export default function Admin({ authors, genres, stories }: Props) {
                 Tài khoản
             </Link>
             <h1 className="font-serif text-4xl">Quản trị truyện</h1>
+            <nav aria-label="Công cụ quản trị" className="flex flex-wrap gap-3">
+                <Link
+                    href="/admin/bao-loi"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Báo lỗi đang chờ xử lý ({openReports})
+                </Link>
+                <Link
+                    href="/admin/tai-khoan"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Quản lý tài khoản
+                </Link>
+                <Link
+                    href="/admin/nhat-ky"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Nhật ký quản trị
+                </Link>
+                <Link
+                    href="/admin/binh-luan"
+                    className="inline-flex min-h-11 w-fit items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Kiểm duyệt bình luận
+                </Link>
+                <Link
+                    href="/admin/noi-bat"
+                    className="inline-flex min-h-11 w-fit items-center rounded-lg border border-orange-200 px-4 font-semibold text-orange-900 hover:bg-orange-50"
+                >
+                    Truyện nổi bật
+                </Link>
+            </nav>
             <section>
                 <h2 className="mb-3 font-serif text-3xl">Truyện</h2>
                 {stories.data.length ? (

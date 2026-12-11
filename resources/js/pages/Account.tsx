@@ -7,6 +7,14 @@ export default function Account({ name, isAdmin }: { name: string; isAdmin: bool
             <section className="mx-auto grid w-full max-w-xl gap-5 rounded-3xl border border-site-line bg-site-surface p-6 sm:p-9">
                 <h1 className="font-serif text-4xl">Tài khoản</h1>
                 <p>{name}</p>
+                <nav aria-label="Đọc truyện" className="flex flex-wrap gap-4 text-site-link">
+                    <Link href="/tu-truyen" className="inline-flex min-h-11 items-center underline">
+                        Tủ truyện
+                    </Link>
+                    <Link href="/lich-su" className="inline-flex min-h-11 items-center underline">
+                        Lịch sử đọc
+                    </Link>
+                </nav>
                 {isAdmin && (
                     <Link href="/admin" className="inline-flex min-h-11 w-fit items-center text-site-link underline">
                         Khu quản trị

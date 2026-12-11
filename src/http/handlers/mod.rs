@@ -1,10 +1,17 @@
 pub mod account;
 pub mod admin;
 pub mod authors;
+pub mod chapter_comments;
 pub mod chapters;
+pub mod comment_reports;
+pub mod content_reports;
 pub mod editorial;
 pub mod genres;
+pub mod reading_progress;
 pub mod registrations;
 pub mod sessions;
 pub mod stories;
+pub mod story_follows;
+pub mod story_rankings;
+pub mod story_ratings;
 pub mod welcome;

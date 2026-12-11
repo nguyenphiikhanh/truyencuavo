@@ -123,7 +123,7 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 - [ ] Tạo migration cho toàn bộ thay đổi DDL. Tạo quan hệ và factory cho các model cần dùng trong kiểm thử. Kiểm tra migration trên cả database mới và database đã chạy phiên bản trước.
 - [x] Tạo seeder tiếng Việt cho tác giả, thể loại, truyện nhiều chương, chương nháp, truyện chưa công khai và truyện chưa có chương. Kiểm thử nạp hai lần và giữ lại chỉnh sửa đã lưu.
 - [x] Đăng ký bằng username và password, đăng nhập bằng username và kiểm tra quyền Admin trên MySQL. Kiểm thử mốc username 6/20 ký tự, password 8/16 ký tự, giá trị ngoài giới hạn và username trùng.
-- [ ] Kiểm tra tài khoản bị khóa mất quyền truy cập cả khi còn phiên cũ.
+- [x] Kiểm thử tài khoản bị khóa mất quyền truy cập. Phiên cũ vẫn hết hiệu lực sau khi mở khóa và thành viên có thể đăng nhập lại bằng phiên mới.
 - [x] Dùng layout độc giả xuyên suốt khi chuyển menu. Hỗ trợ chế độ sáng/tối theo hệ điều hành hoặc lựa chọn đã lưu, với nền sepia riêng cho nội dung chương.
 - [ ] Xây layout công khai và quản trị, màn lỗi, trạng thái tải/rỗng và phản hồi lỗi form. Tích hợp shadcn/ui, Lucide và token Tailwind cho giao diện công khai, màn đọc và Admin.
 
@@ -132,33 +132,41 @@ Repo đang ở bộ khung Laravel for Rust 0.3.0, có đăng nhập phiên đã 
 - [x] Tạo tác giả/thể loại, tạo và sửa truyện/chương chữ, quản lý thứ tự chương và kiểm tra quyền truy cập trực tiếp.
 - [ ] Hoàn thiện dashboard, sửa và tìm tác giả/thể loại, cùng luồng upload ảnh.
 - [ ] Tích hợp Tiptap, hộp thoại tải/chọn ảnh và MinIO Docker. Kiểm tra chèn lại ảnh có sẵn trong thư viện. Kiểm thử upload S3, xem ảnh trong bản nháp, đọc ảnh sau xuất bản, kiểm tra quyền ảnh sau khi gỡ và xác nhận ảnh vẫn đọc được sau khi tạo lại container với cùng volume.
-- [ ] Nghiệm thu gộp danh mục trùng, chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng. Kiểm tra lịch xuất bản truyện/chương và lịch hiển thị danh sách nổi bật.
-- [ ] Nghiệm thu quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. Kiểm tra báo cáo xu hướng đọc, phân công báo lỗi, thống kê thời gian xử lý và xuất nhật ký.
+- [ ] Nghiệm thu gộp danh mục trùng, chỉnh sửa truyện hàng loạt, nhập nhiều chương và báo lỗi từng dòng. Kiểm tra lịch xuất bản truyện/chương.
+- [ ] Nghiệm thu quyền biên tập, xuất bản, kiểm duyệt và quản trị người dùng. Kiểm tra báo cáo xu hướng đọc và xuất nhật ký.
+- [x] Quản lý báo lỗi trong Admin, có lọc trạng thái, phân công người xử lý, ghi chú nội bộ, liên kết đến truyện/chương và thống kê thời gian xử lý trung bình.
 - [x] Kiểm thử HTTP luồng Admin tạo truyện → thêm chương nháp → xem trước nội dung đã lưu → xuất bản → gỡ xuất bản. Kiểm tra nội dung chưa công khai qua URL trực tiếp và danh mục công khai.
-- [ ] Hoàn thành quản lý truyện nổi bật, tài khoản, báo lỗi và nhật ký. Kiểm tra thành viên thường bị từ chối khi gửi yêu cầu trực tiếp đến route Admin.
+- [x] Admin tìm tài khoản, khóa/mở khóa và cấp/thu hồi quyền. Bảo vệ Admin đang hoạt động cuối cùng và từ chối yêu cầu quản lý từ thành viên thường.
+- [x] Ghi và tra cứu nhật ký khóa/mở khóa, đổi quyền và xuất bản/gỡ truyện hoặc chương.
+- [x] Admin tìm, chọn, bỏ chọn, đổi thứ tự và đặt lịch hiển thị truyện nổi bật theo giờ Việt Nam.
 
 ### 4. Danh mục và trải nghiệm đọc
 
 - [x] Làm trang chủ với truyện mới cập nhật, danh sách truyện, tìm theo tên hoặc tác giả, lọc theo thể loại và trạng thái, phân trang giữ bộ lọc, chi tiết truyện và danh sách chương.
-- [ ] Hoàn thiện ảnh bìa và truyện nổi bật trên các màn hình công khai.
-- [ ] Làm bảng xếp hạng ngày/tuần và gợi ý truyện liên quan. Kiểm tra kết quả chỉ chứa truyện công khai.
+- [x] Hiển thị kệ truyện nổi bật trên trang chủ theo thứ tự đã đặt, tự ẩn khi hết lịch hoặc truyện được gỡ.
+- [ ] Hoàn thiện ảnh bìa trên các màn hình công khai.
+- [x] Xếp hạng hôm nay và 7 ngày theo số thành viên khác nhau mở chương, tính theo ngày Việt Nam. Gợi ý truyện cùng thể loại. Kiểm thử lọc nội dung công khai, lượt đọc lặp và thời điểm qua ngày.
 - [x] Làm màn đọc chữ responsive, có cỡ chữ, giãn dòng, nền sáng/tối/sepia lưu trên thiết bị và điều hướng chương. Kiểm thử HTTP chương đầu/cuối, bỏ qua chương nháp và truyện chưa có chương.
 - [ ] Nghiệm thu trên trình duyệt thao tác tùy chỉnh chữ/nền và chuyển chương khi chương xen giữa bị gỡ.
 - [ ] Kiểm tra tìm tiếng Việt có dấu/không dấu, giữ bộ lọc khi phân trang và đọc chương dài trên màn hình nhỏ.
 
 ### 5. Tính năng thành viên
 
-- [ ] Xây tủ truyện, lịch sử, nút đọc tiếp và form báo lỗi. Khi chương trong lịch sử bị gỡ, dẫn người dùng về trang truyện để chọn chương còn công khai.
+- [x] Xây tủ truyện, lịch sử và nút đọc tiếp. Khi chương trong lịch sử bị gỡ, dẫn người dùng về trang truyện để chọn chương còn công khai.
+- [x] Xây form báo lỗi nội dung ở trang truyện và trang chương.
 - [ ] Hoàn thiện khôi phục tài khoản, bộ sưu tập cá nhân, chia sẻ danh sách yêu thích, đồng bộ vị trí trong chương và thông báo chương mới cho truyện đang theo dõi. Kiểm tra quyền truy cập danh sách chia sẻ và xử lý thông báo trùng.
-- [ ] Kiểm tra yêu cầu theo dõi hoặc cập nhật tiến độ lặp lại, dữ liệu giữa hai tài khoản và luồng đọc tiếp trên thiết bị khác.
-- [ ] Kiểm tra một báo lỗi được gửi từ chương, xuất hiện trong Admin và cập nhật được trạng thái xử lý.
+- [x] Kiểm thử theo dõi và cập nhật tiến độ lặp lại, tách dữ liệu giữa hai tài khoản và đọc tiếp trong lượt truy cập mới.
+- [ ] Nghiệm thu đọc tiếp trên hai thiết bị thật.
+- [x] Kiểm tra báo lỗi gửi từ chương xuất hiện trong Admin và cập nhật được trạng thái xử lý trên MySQL và Chrome mobile.
 
 ### 6. Bình luận, trích dẫn và kiểm duyệt
 
-- [ ] Hoàn thiện bình luận chương, đánh giá truyện, báo cáo bình luận và luồng Admin kiểm duyệt, ẩn hoặc khôi phục bình luận.
-- [ ] Thử bôi đen trên desktop và mobile, chọn qua nhiều đoạn, bỏ vùng chọn, mở ô bình luận, bỏ trích dẫn và gửi bình luận thường.
-- [ ] Kiểm tra trích dẫn 199, 200 và 201 ký tự, đoạn rất dài và tiếng Việt có dấu. Xác nhận phần hiển thị giữ cả đầu và cuối với tổng độ dài tối đa 200 ký tự.
-- [ ] Kiểm tra vùng chọn ngoài nội dung chương, đăng nhập rồi quay lại và xử lý trường hợp chương thay đổi trước khi gửi.
+- [x] Hoàn thiện bình luận chương, đánh giá truyện, báo cáo bình luận và luồng Admin kiểm duyệt, ẩn hoặc khôi phục bình luận.
+- [x] Kiểm tra trên Chrome ở 390 px và 1440 px luồng chọn đoạn, mở ô bình luận, giữ trích dẫn qua đăng nhập, đăng và bỏ trích dẫn. Kiểm thử HTTP bình luận thường.
+- [ ] Nghiệm thu thao tác chọn nhiều đoạn, bỏ vùng chọn và tương tác cùng menu chọn chữ của hệ điều hành trên thiết bị thật.
+- [x] Kiểm tra trích dẫn 199, 200, 201 và 230 ký tự, gồm tiếng Việt có dấu tổ hợp. Xác nhận phần hiển thị giữ cả đầu và cuối với tổng độ dài tối đa 200 ký tự.
+- [x] Kiểm tra đăng nhập rồi quay lại cùng trích dẫn và từ chối đoạn trích khi chương thay đổi trước lúc gửi.
+- [ ] Nghiệm thu trên trình duyệt vùng chọn nằm ngoài nội dung chương.
 
 ### 7. Nghiệm thu toàn bộ trên staging
 

@@ -16,6 +16,7 @@ interface Props {
         prev_page_url: string | null;
         next_page_url: string | null;
     };
+    featured: Story[];
     serials: Story[];
     completed: Story[];
     genres: Genre[];
@@ -96,7 +97,7 @@ function Tile({ story, details }: { story: Story; details?: CatalogStory }) {
     );
 }
 
-function Shelf({ id, title, href, stories }: { id: string; title: string; href: string; stories: Story[] }) {
+function Shelf({ id, title, href, stories }: { id: string; title: string; href?: string; stories: Story[] }) {
     const track = useRef<HTMLUListElement>(null);
     const [arrows, setArrows] = useState({ previous: false, next: false });
 
@@ -131,9 +132,11 @@ function Shelf({ id, title, href, stories }: { id: string; title: string; href: 
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <SectionTitle id={id} title={title} />
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                    <Link href={href} className={`${pill} bg-site-surface px-3 text-site-text hover:bg-site-soft`}>
-                        Xem tất cả
-                    </Link>
+                    {href && (
+                        <Link href={href} className={`${pill} bg-site-surface px-3 text-site-text hover:bg-site-soft`}>
+                            Xem tất cả
+                        </Link>
+                    )}
                     {(arrows.previous || arrows.next) && (
                         <div className="flex gap-1" aria-label={`Cuộn kệ ${title}`}>
                             <button
@@ -223,7 +226,7 @@ function CatalogPagination({ latest }: { latest: Props['latest'] }) {
     );
 }
 
-export default function Welcome({ latest, serials, completed, genres }: Props) {
+export default function Welcome({ latest, serials, completed, genres, featured }: Props) {
     const { signedIn } = usePage<SitePageProps>().props;
     return (
         <div className="w-full">
@@ -260,6 +263,7 @@ export default function Welcome({ latest, serials, completed, genres }: Props) {
                             </>
                         )}
                     </Form>
+                    {!!featured.length && <Shelf id="noi-bat" title="Truyện nổi bật" stories={featured} />}
                     <Shelf id="dang-ra" title="Truyện đang ra" href={routes.serials} stories={serials} />
                     <Shelf id="hoan-thanh" title="Truyện hoàn thành" href={routes.completed} stories={completed} />
                     <section
